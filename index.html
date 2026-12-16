@@ -1084,7 +1084,7 @@
     }
 
     /* ==========================================================================
-       6. 4대 정밀검수 탭 & 실제 샘플 리포트 (PC iframe / 모바일 카드 분리)
+       6. 4대 정밀검수 탭 (현장 사진 결합) & 실제 샘플 리포트
        ========================================================================== */
     .tabs-bar {
       display: grid;
@@ -1200,14 +1200,74 @@
       margin-bottom: 18px;
     }
 
+    /* 탭 내부 사진 + 체크리스트 결합 레이아웃 */
+    .panel-content-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 900px) {
+      .panel-content-grid {
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 22px;
+      }
+
+      .panel-content-grid.no-photo {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-photo-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--navy-900);
+      border: 1px solid var(--slate-200);
+      aspect-ratio: 16 / 10;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 900px) {
+      .panel-photo-wrap {
+        aspect-ratio: auto;
+        min-height: 250px;
+        height: 100%;
+      }
+    }
+
+    .panel-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .panel-photo-caption {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: rgba(7, 15, 31, 0.78);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      color: var(--white);
+      font-size: 11.8px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
     .check-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
+      gap: 11px;
     }
 
     @media (min-width: 768px) {
-      .check-grid {
+      .panel-content-grid.no-photo .check-grid {
         grid-template-columns: 1fr 1fr;
       }
     }
@@ -1442,13 +1502,18 @@
     }
 
     /* ==========================================================================
-       7. 신뢰 배너 & 고객 후기 (PC 2x2 / 모바일 가로 스와이프)
+       7. 신뢰 배너 (현장 배경 사진 은은하게 적용) & 고객 후기
        ========================================================================== */
     .trust-banner {
-      background: var(--navy-900);
+      background-color: var(--navy-900);
+      background-image:
+        linear-gradient(135deg, rgba(11, 21, 42, 0.88) 0%, rgba(7, 15, 31, 0.80) 100%),
+        url('trust-bg.jpg');
+      background-size: cover;
+      background-position: center;
       color: var(--white);
       border-radius: var(--radius-xl);
-      padding: 30px 24px;
+      padding: 32px 24px;
       box-shadow: var(--shadow-md);
       display: grid;
       grid-template-columns: 1fr;
@@ -1459,7 +1524,7 @@
     @media (min-width: 768px) {
       .trust-banner {
         grid-template-columns: repeat(3, 1fr);
-        padding: 36px 32px;
+        padding: 40px 34px;
         gap: 28px;
       }
     }
@@ -1480,7 +1545,7 @@
 
     .trust-item-desc {
       font-size: 13.5px;
-      color: #CBD5E1;
+      color: #E2E8F0;
       line-height: 1.55;
     }
 
@@ -2523,7 +2588,7 @@
             />
             <div class="region-match-badge" id="regionMatchBadge">📍 적용 권역: 무료 권역 (부산 · 0원)</div>
 
-            <!-- 4번 바로 아래 출장비 아코디언 (내부 고정 높이 스크롤 없음) -->
+            <!-- 4번 바로 아래 출장비 아코디언 (이중 스크롤 완전 제거) -->
             <div class="inline-travel-acc" id="inlineTravelAcc">
               <button type="button" class="inline-travel-acc-btn" onclick="toggleInlineTravelAcc()" aria-expanded="false" id="inlineTravelAccBtn">
                 <span>📍 지역별 출장 추가비 안내 (무료 · 3만 · 5만 · 6만)</span>
@@ -2802,7 +2867,7 @@
     </div>
   </section>
 
-  <!-- 3. 4대 정밀검수 항목 & 실제 진단양식 샘플 -->
+  <!-- 3. 4대 정밀검수 항목 (현장 사진 포함) & 실제 진단양식 샘플 -->
   <section id="inspection-items" class="section section-bordered">
     <div class="container">
       <span class="eyebrow-pill">4대 정밀검수 항목</span>
@@ -3653,7 +3718,7 @@
     }
 
     /* ==========================================================================
-       3. 4대 정밀검수 탭
+       3. 4대 정밀검수 탭 (현장 사진 자동 연결 + 미업로드 시 자동 숨김 폴백)
        ========================================================================== */
     const inspectionTabOrder = ['exterior', 'engine', 'scanner', 'interior'];
 
@@ -3662,6 +3727,8 @@
         badge: '도막측정기 활용',
         title: '① 외판 도막·사고 및 교환 이력 정밀검수',
         desc: '성능기록부에 누락되기 쉬운 판금·재도장 및 주요 골격 수리 흔적을 도막 수치와 육안으로 교차 검증합니다.',
+        image: 'inspect-1.jpg',
+        caption: '차바요 현장 · 도막측정기 외판 정밀 측정',
         items: [
           '도막측정기를 활용한 전 패널 도막 두께 수치 비교 (재도장·퍼티 작업 판별)',
           '펜더·도어·트렁크·후드 체결 볼트 풀림 및 교환 흔적 확인',
@@ -3673,6 +3740,8 @@
         badge: '정비사·진단평가사 직접 확인',
         title: '② 엔진룸 누유·소음 및 소모품 정밀검수',
         desc: '엔진과 변속기 주변 누유·누수 여부 및 출고 후 바로 비용이 발생하는 소모품 상태를 꼼꼼히 점검합니다.',
+        image: 'inspect-2.jpg',
+        caption: '차바요 현장 · 수입·국산차 엔진룸 정밀 진단',
         items: [
           '헤드커버·타이밍체인 커버·오일팬 및 미션 주변 오일 누유·비침 점검',
           '냉각수 보조탱크·라디에이터 호스 누수 흔적 및 냉각수 상태 확인',
@@ -3684,6 +3753,8 @@
         badge: 'OBD2 스캐너 전자 진단',
         title: '③ OBD2 스캐너 전자계통·고장코드 정밀검수',
         desc: '계기판 경고등이 점등되지 않은 상태에서도 제어 모듈 내부에 저장된 고장코드와 센서 데이터를 확인합니다.',
+        image: 'inspect-3.jpg',
+        caption: '차바요 현장 · 전용 스캐너 고장코드·전자계통 스캔',
         items: [
           '엔진·변속기·ABS·에어백 등 주요 제어 모듈 고장코드(DTC) 전체 스캔',
           '과거 고장코드 이력 및 경고등 강제 소거 여부 정합성 확인',
@@ -3695,6 +3766,8 @@
         badge: '현장 조건 맞춤 점검',
         title: '④ 실내 옵션 작동 및 하부 상태 정밀검수',
         desc: '실내 주요 편의·안전장치 작동 여부와 침수 흔적, 현장 여건에 따른 하부 상태를 확인합니다.',
+        image: 'inspect-4.jpg',
+        caption: '차바요 현장 · 휠·브레이크·하부 정밀 점검',
         items: [
           '에어컨 냉방·히터·열선 및 통풍 시트, 전동 시트 등 실내 편의장치 테스트',
           '내비게이션, 후방카메라, 어라운드뷰, 전동 트렁크 및 선루프 개폐 확인',
@@ -3703,6 +3776,13 @@
         ]
       }
     };
+
+    function handleInspectPhotoError(imgEl) {
+      const wrap = imgEl.closest('.panel-photo-wrap');
+      const grid = imgEl.closest('.panel-content-grid');
+      if (wrap) wrap.style.display = 'none';
+      if (grid) grid.classList.add('no-photo');
+    }
 
     function switchInspectionTab(key) {
       const data = inspectionTabsData[key];
@@ -3717,10 +3797,16 @@
         '<span class="panel-badge">' + data.badge + '</span>' +
         '<h3 class="panel-title">' + data.title + '</h3>' +
         '<p class="panel-desc">' + data.desc + '</p>' +
-        '<div class="check-grid">' +
-          data.items.map(function (text) {
-            return '<div class="check-item"><span class="check-dot">✓</span><span>' + text + '</span></div>';
-          }).join('') +
+        '<div class="panel-content-grid">' +
+          '<div class="panel-photo-wrap">' +
+            '<img src="' + data.image + '" alt="' + data.caption + '" class="panel-photo-img" loading="lazy" onerror="handleInspectPhotoError(this)" />' +
+            '<span class="panel-photo-caption">' + data.caption + '</span>' +
+          '</div>' +
+          '<div class="check-grid">' +
+            data.items.map(function (text) {
+              return '<div class="check-item"><span class="check-dot">✓</span><span>' + text + '</span></div>';
+            }).join('') +
+          '</div>' +
         '</div>' +
         '<div class="panel-nav">' +
           '<button type="button" class="panel-nav-btn"' + (prevKey ? ' onclick="switchInspectionTab(\'' + prevKey + '\')"' : ' disabled') + '>← 이전 항목</button>' +
