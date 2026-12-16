@@ -247,16 +247,10 @@
     }
 
     /* ==========================================================================
-       3. 다크 네이비 히어로 섹션 (현장 사진 자연스럽게 블렌딩) & 3초 예상 요금 확인 카드
+       3. 다크 네이비 히어로 섹션 (깔끔한 그라데이션) & 3초 예상 요금 확인 카드
        ========================================================================== */
     .hero-section {
-      background-color: var(--navy-950);
-      background-image:
-        radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.24) 0%, transparent 55%),
-        linear-gradient(108deg, rgba(7, 15, 31, 0.76) 0%, rgba(11, 21, 42, 0.85) 52%, rgba(7, 15, 31, 0.95) 100%),
-        url('hero-bg.jpg');
-      background-size: cover;
-      background-position: center 30%;
+      background: radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.25) 0%, var(--navy-900) 58%, var(--navy-950) 100%);
       color: var(--white);
       padding: 44px 0 60px;
     }
@@ -288,10 +282,8 @@
       gap: 8px;
       padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(7, 15, 31, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: #7DD3FC;
       font-size: 12.5px;
       font-weight: 700;
@@ -312,7 +304,6 @@
       line-height: 1.28;
       color: var(--white);
       margin-bottom: 16px;
-      text-shadow: 0 2px 14px rgba(7, 15, 31, 0.45);
     }
 
     @media (min-width: 640px) {
@@ -327,7 +318,7 @@
 
     .hero-desc {
       font-size: 15.5px;
-      color: #E2E8F0;
+      color: #CBD5E1;
       line-height: 1.65;
       margin-bottom: 28px;
       max-width: 540px;
@@ -378,10 +369,8 @@
       white-space: nowrap;
       padding: 14px 20px;
       border-radius: 13px;
-      background: rgba(7, 15, 31, 0.48);
-      border: 1.5px solid rgba(255, 255, 255, 0.28);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
       color: var(--white);
       font-size: 15px;
       font-weight: 700;
