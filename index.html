@@ -250,7 +250,10 @@
        3. 다크 네이비 히어로 섹션 (깔끔한 그라데이션) & 3초 예상 요금 확인 카드
        ========================================================================== */
     .hero-section {
-      background: radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.25) 0%, var(--navy-900) 58%, var(--navy-950) 100%);
+      background-color: var(--navy-950);
+      background-image:
+        radial-gradient(circle at 85% 12%, rgba(37, 99, 235, 0.22) 0%, rgba(11, 21, 42, 0) 52%),
+        linear-gradient(180deg, var(--navy-900) 0%, var(--navy-950) 100%);
       color: var(--white);
       padding: 44px 0 60px;
     }
@@ -318,7 +321,7 @@
 
     .hero-desc {
       font-size: 15.5px;
-      color: #CBD5E1;
+      color: #E2E8F0;
       line-height: 1.65;
       margin-bottom: 28px;
       max-width: 540px;
