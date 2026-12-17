@@ -810,7 +810,7 @@
     }
 
     /* ==========================================================================
-       5-2. 실제 현장 결함 발견 사례 (가로 스크롤) & 성능보험 한계 안내 블록 (사진 블렌딩)
+       5-2. 실제 현장 결함 발견 사례 (가로 스크롤) & 성능보험 한계 안내 블록 (상단 사진 블렌딩)
        ========================================================================== */
     .case-scroll-bar {
       display: flex;
@@ -989,23 +989,72 @@
       line-height: 1.5;
     }
 
+    /* 성능보험 한계 안내 박스 (상단 사진이 선명하게 녹아드는 구조) */
     .insurance-gap-box {
       margin-top: 28px;
-      background-color: var(--navy-900);
-      background-image:
-        linear-gradient(135deg, rgba(11, 21, 42, 0.84) 0%, rgba(7, 15, 31, 0.90) 100%),
-        url('gap-bg.jpg');
-      background-size: cover;
-      background-position: center 35%;
+      background: var(--navy-900);
       color: var(--white);
       border-radius: var(--radius-xl);
-      padding: 26px 22px;
+      overflow: hidden;
       box-shadow: var(--shadow-md);
     }
 
+    .insurance-gap-banner {
+      position: relative;
+      width: 100%;
+      height: 195px;
+      overflow: hidden;
+      background: var(--navy-950);
+    }
+
     @media (min-width: 768px) {
-      .insurance-gap-box {
-        padding: 32px 34px;
+      .insurance-gap-banner {
+        height: 235px;
+      }
+    }
+
+    .insurance-gap-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 38%;
+      display: block;
+    }
+
+    .insurance-gap-banner-fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(7, 15, 31, 0.14) 0%,
+        rgba(11, 21, 42, 0.45) 55%,
+        rgba(11, 21, 42, 1) 100%
+      );
+      pointer-events: none;
+    }
+
+    .insurance-gap-banner-tag {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(7, 15, 31, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      color: #E2E8F0;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .insurance-gap-content {
+      padding: 22px 22px 26px;
+    }
+
+    @media (min-width: 768px) {
+      .insurance-gap-content {
+        padding: 24px 34px 34px;
       }
     }
 
@@ -1038,7 +1087,7 @@
 
     .insurance-gap-sub {
       font-size: 13.5px;
-      color: #E2E8F0;
+      color: #CBD5E1;
       line-height: 1.55;
     }
 
@@ -1061,10 +1110,8 @@
     }
 
     .gap-item {
-      background: rgba(7, 15, 31, 0.48);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 14px;
       padding: 15px 16px;
     }
@@ -1091,160 +1138,92 @@
     }
 
     /* ==========================================================================
-       6. 4대 정밀검수 탭 (현장 사진 결합) & 실제 샘플 리포트
+       6. 4대 정밀검수 항목 (모바일 가로 슬라이드 · PC 2x2 한눈에 펼침) & 샘플 리포트
        ========================================================================== */
-    .tabs-bar {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 26px;
-      margin-bottom: 16px;
+    .inspect-swipe-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 22px;
+      margin-bottom: 12px;
+    }
+
+    .inspect-swipe-guide {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--brand-blue);
     }
 
     @media (min-width: 768px) {
-      .tabs-bar {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 10px;
+      .inspect-swipe-bar {
+        display: none;
       }
     }
 
-    .tab-btn {
-      width: 100%;
-      padding: 12px 13px;
-      border-radius: 14px;
+    .inspect-cards-wrap {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 14px;
+      padding-bottom: 12px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: #CBD5E1 transparent;
+    }
+
+    .inspect-cards-wrap::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .inspect-cards-wrap::-webkit-scrollbar-track {
+      background: var(--slate-100);
+      border-radius: 999px;
+    }
+
+    .inspect-cards-wrap::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 999px;
+    }
+
+    @media (min-width: 768px) {
+      .inspect-cards-wrap {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+        margin-top: 30px;
+        overflow: visible;
+        padding-bottom: 0;
+      }
+    }
+
+    .inspect-card {
+      flex: 0 0 86%;
+      scroll-snap-align: start;
+      background: var(--slate-50);
       border: 1.5px solid var(--slate-200);
-      background: var(--white);
-      color: var(--slate-700);
-      text-align: left;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
-      transition: all 0.15s;
-    }
-
-    .tab-btn:hover {
-      border-color: var(--brand-blue-border);
-      background: var(--brand-blue-soft);
-    }
-
-    .tab-btn.active {
-      background: var(--navy-900);
-      border-color: var(--navy-900);
-      color: var(--white);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .tab-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--brand-blue-soft);
-      color: var(--brand-blue-dark);
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .tab-btn.active .tab-num {
-      background: rgba(56, 189, 248, 0.2);
-      color: var(--sky-accent);
-    }
-
-    .tab-label {
-      font-size: 13px;
-      font-weight: 800;
-      line-height: 1.35;
     }
 
     @media (min-width: 768px) {
-      .tab-btn {
-        padding: 14px 16px;
-      }
-
-      .tab-label {
-        font-size: 14px;
+      .inspect-card {
+        flex: none;
       }
     }
 
-    .tab-panel {
-      background: var(--slate-50);
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-    }
-
-    @media (min-width: 768px) {
-      .tab-panel {
-        padding: 32px;
-      }
-    }
-
-    .panel-badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: var(--brand-blue-soft);
-      color: var(--brand-blue-dark);
-      font-size: 12px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .panel-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--slate-900);
-      margin-bottom: 6px;
-    }
-
-    .panel-desc {
-      font-size: 14px;
-      color: var(--slate-600);
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--slate-200);
-      margin-bottom: 18px;
-    }
-
-    /* 탭 내부 사진 + 체크리스트 결합 레이아웃 */
-    .panel-content-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-      align-items: stretch;
-    }
-
-    @media (min-width: 900px) {
-      .panel-content-grid {
-        grid-template-columns: 0.92fr 1.08fr;
-        gap: 22px;
-      }
-
-      .panel-content-grid.no-photo {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .panel-photo-wrap {
+    .inspect-card-photo {
       position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      background: var(--navy-900);
-      border: 1px solid var(--slate-200);
+      width: 100%;
       aspect-ratio: 16 / 10;
-      box-shadow: var(--shadow-sm);
+      background: var(--navy-900);
+      overflow: hidden;
+      border-bottom: 1px solid var(--slate-200);
     }
 
-    @media (min-width: 900px) {
-      .panel-photo-wrap {
-        aspect-ratio: auto;
-        min-height: 250px;
-        height: 100%;
-      }
-    }
-
-    .panel-photo-img {
+    .inspect-card-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -1252,97 +1231,107 @@
       display: block;
     }
 
-    .panel-photo-caption {
+    .inspect-card-step {
       position: absolute;
+      top: 12px;
       left: 12px;
-      bottom: 12px;
-      padding: 5px 11px;
-      border-radius: 8px;
-      background: rgba(7, 15, 31, 0.78);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(7, 15, 31, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--sky-accent);
+      font-size: 11.5px;
+      font-weight: 800;
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
-      color: var(--white);
-      font-size: 11.8px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
     }
 
-    .check-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 11px;
+    .inspect-card-caption {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(7, 15, 31, 0.74);
+      color: var(--white);
+      font-size: 11.5px;
+      font-weight: 700;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .inspect-card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
     }
 
     @media (min-width: 768px) {
-      .panel-content-grid.no-photo .check-grid {
-        grid-template-columns: 1fr 1fr;
+      .inspect-card-body {
+        padding: 22px 24px 24px;
       }
     }
 
-    .check-item {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-radius: 14px;
-      padding: 14px 16px;
+    .inspect-card-badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--brand-blue-soft);
+      color: var(--brand-blue-dark);
+      font-size: 11.5px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .inspect-card-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .inspect-card-desc {
+      font-size: 13.5px;
+      color: var(--slate-600);
+      line-height: 1.55;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--slate-200);
+      margin-bottom: 14px;
+    }
+
+    .inspect-check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .inspect-check-list li {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      font-size: 13.5px;
+      gap: 9px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--slate-800);
+      line-height: 1.5;
     }
 
     .check-dot {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       border-radius: 50%;
       background: var(--brand-blue-soft);
       color: var(--brand-blue);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       flex-shrink: 0;
       margin-top: 1px;
-    }
-
-    .panel-nav {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid var(--slate-200);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .panel-nav-btn {
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--slate-200);
-      background: var(--white);
-      color: var(--slate-800);
-      font-size: 13px;
-      font-weight: 700;
-      transition: all 0.15s;
-    }
-
-    .panel-nav-btn:hover:not(:disabled) {
-      border-color: var(--brand-blue);
-      background: var(--brand-blue-soft);
-      color: var(--brand-blue-dark);
-    }
-
-    .panel-nav-btn:disabled {
-      opacity: 0.4;
-      cursor: default;
-    }
-
-    .panel-step-indicator {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--slate-500);
     }
 
     .report-showcase {
@@ -2838,43 +2827,51 @@
         </article>
       </div>
 
-      <!-- 성능점검기록부·성능보험만으로 놓치기 쉬운 4가지 -->
+      <!-- 성능점검기록부·성능보험만으로 놓치기 쉬운 4가지 (상단 사진 자연스럽게 블렌딩) -->
       <div class="insurance-gap-box">
-        <div class="insurance-gap-head">
-          <span class="insurance-gap-eyebrow">CHECK BEFORE SIGNING</span>
-          <h3 class="insurance-gap-title">“성능점검기록부·성능보험이 있는데 굳이 검수해야 할까요?”</h3>
-          <p class="insurance-gap-sub">
-            성능보험은 주요 동력계통 파손 위주로 제한 적용되며, 실제 중고차 구매 후 수리비가 많이 드는 아래 항목들은 보장 제외되거나 기록부에서 누락되는 경우가 많습니다.
-          </p>
+        <div class="insurance-gap-banner" id="gapBannerWrap">
+          <img src="gap-bg.jpg" alt="차바요 현장 엔진룸 라이트 정밀 점검" loading="lazy" onerror="this.closest('.insurance-gap-banner').style.display='none'" />
+          <div class="insurance-gap-banner-fade"></div>
+          <span class="insurance-gap-banner-tag">차바요 현장 · 엔진룸 누유·누수 육안 정밀 점검</span>
         </div>
 
-        <div class="insurance-gap-grid">
-          <div class="gap-item">
-            <span class="gap-item-tag">주의 01</span>
-            <h4>초기 미세누유·누수</h4>
-            <p>오일필터 하우징·로커암 커버 등의 미세누유는 성능보험 보장이 어렵거나 기록부와 실제 상태가 다를 수 있습니다.</p>
+        <div class="insurance-gap-content">
+          <div class="insurance-gap-head">
+            <span class="insurance-gap-eyebrow">CHECK BEFORE SIGNING</span>
+            <h3 class="insurance-gap-title">“성능점검기록부·성능보험이 있는데 굳이 검수해야 할까요?”</h3>
+            <p class="insurance-gap-sub">
+              성능보험은 주요 동력계통 파손 위주로 제한 적용되며, 실제 중고차 구매 후 수리비가 많이 드는 아래 항목들은 보장 제외되거나 기록부에서 누락되는 경우가 많습니다.
+            </p>
           </div>
-          <div class="gap-item">
-            <span class="gap-item-tag">주의 02</span>
-            <h4>단순 판금·재도장 흔적</h4>
-            <p>성능기록부에 표시되지 않는 단순 도장·퍼티 수리는 도막측정기로 직접 측정해야 정확히 알 수 있습니다.</p>
-          </div>
-          <div class="gap-item">
-            <span class="gap-item-tag">주의 03</span>
-            <h4>전장 옵션·소모품 고장</h4>
-            <p>에어컨 냉매, 실내 버튼, 타이어, 브레이크 패드, 배터리 등 소모성·편의 부품은 대부분 성능보험 제외 대상입니다.</p>
-          </div>
-          <div class="gap-item">
-            <span class="gap-item-tag">주의 04</span>
-            <h4>시동 진동·조향(MDPS)·고장코드</h4>
-            <p>서류만으로는 알 수 없는 냉간 시동 진동, 조향 계통(MDPS) 이상, 숨은 고장코드 이력은 현장 실차·스캐너 확인이 필수입니다.</p>
+
+          <div class="insurance-gap-grid">
+            <div class="gap-item">
+              <span class="gap-item-tag">주의 01</span>
+              <h4>초기 미세누유·누수</h4>
+              <p>오일필터 하우징·로커암 커버 등의 미세누유는 성능보험 보장이 어렵거나 기록부와 실제 상태가 다를 수 있습니다.</p>
+            </div>
+            <div class="gap-item">
+              <span class="gap-item-tag">주의 02</span>
+              <h4>단순 판금·재도장 흔적</h4>
+              <p>성능기록부에 표시되지 않는 단순 도장·퍼티 수리는 도막측정기로 직접 측정해야 정확히 알 수 있습니다.</p>
+            </div>
+            <div class="gap-item">
+              <span class="gap-item-tag">주의 03</span>
+              <h4>전장 옵션·소모품 고장</h4>
+              <p>에어컨 냉매, 실내 버튼, 타이어, 브레이크 패드, 배터리 등 소모성·편의 부품은 대부분 성능보험 제외 대상입니다.</p>
+            </div>
+            <div class="gap-item">
+              <span class="gap-item-tag">주의 04</span>
+              <h4>시동 진동·조향(MDPS)·고장코드</h4>
+              <p>서류만으로는 알 수 없는 냉간 시동 진동, 조향 계통(MDPS) 이상, 숨은 고장코드 이력은 현장 실차·스캐너 확인이 필수입니다.</p>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. 4대 정밀검수 항목 (현장 사진 포함) & 실제 진단양식 샘플 -->
+  <!-- 3. 4대 정밀검수 항목 (모바일 가로 슬라이드 · PC 2x2 한눈에 펼침) & 실제 진단양식 샘플 -->
   <section id="inspection-items" class="section section-bordered">
     <div class="container">
       <span class="eyebrow-pill">4대 정밀검수 항목</span>
@@ -2883,29 +2880,94 @@
         빈틈없이 정밀검수를 진행합니다
       </h2>
       <p class="section-subtitle">
-        정비사, 진단평가사가 현장에서 직접 확인하는 4가지 핵심 영역을 눌러 확인해 보세요.
+        정비사, 진단평가사가 현장에서 직접 확인하는 4가지 핵심 검수 영역입니다.
       </p>
 
-      <div class="tabs-bar" id="inspectionTabs" role="tablist">
-        <button type="button" class="tab-btn active" data-tab="exterior" onclick="switchInspectionTab('exterior')">
-          <span class="tab-num">01</span>
-          <span class="tab-label">외판 도막·사고<br />및 교환 이력</span>
-        </button>
-        <button type="button" class="tab-btn" data-tab="engine" onclick="switchInspectionTab('engine')">
-          <span class="tab-num">02</span>
-          <span class="tab-label">엔진룸 누유·소음<br />및 소모품</span>
-        </button>
-        <button type="button" class="tab-btn" data-tab="scanner" onclick="switchInspectionTab('scanner')">
-          <span class="tab-num">03</span>
-          <span class="tab-label">OBD2 스캐너<br />전자계통·고장코드</span>
-        </button>
-        <button type="button" class="tab-btn" data-tab="interior" onclick="switchInspectionTab('interior')">
-          <span class="tab-num">04</span>
-          <span class="tab-label">실내 옵션 작동<br />및 하부 상태</span>
-        </button>
+      <div class="inspect-swipe-bar">
+        <span class="inspect-swipe-guide">← 좌우로 밀어 4가지 현장 검수 사진 확인 →</span>
       </div>
 
-      <div class="tab-panel" id="inspectionPanel"></div>
+      <div class="inspect-cards-wrap">
+        <!-- 01. 외판 도막·사고 및 교환 이력 -->
+        <article class="inspect-card">
+          <div class="inspect-card-photo">
+            <img src="inspect-1.jpg" alt="차바요 현장 도막측정기 외판 정밀 측정" loading="lazy" onerror="this.closest('.inspect-card-photo').style.display='none'" />
+            <span class="inspect-card-step">STEP 01</span>
+            <span class="inspect-card-caption">차바요 현장 · 도막측정기 외판 정밀 측정</span>
+          </div>
+          <div class="inspect-card-body">
+            <span class="inspect-card-badge">도막측정기 활용</span>
+            <h3 class="inspect-card-title">① 외판 도막·사고 및 교환 이력</h3>
+            <p class="inspect-card-desc">성능기록부에 누락되기 쉬운 판금·재도장 및 주요 골격 수리 흔적을 도막 수치와 육안으로 교차 검증합니다.</p>
+            <ul class="inspect-check-list">
+              <li><span class="check-dot">✓</span><span>도막측정기 전 패널 두께 비교 (재도장·퍼티 작업 판별)</span></li>
+              <li><span class="check-dot">✓</span><span>펜더·도어·트렁크·후드 체결 볼트 풀림 및 교환 흔적 확인</span></li>
+              <li><span class="check-dot">✓</span><span>필러·인사이드 패널·리어 패널 등 골격 실링·용접 점검</span></li>
+              <li><span class="check-dot">✓</span><span>전면·측후면 유리 생산 연도 일치 및 램프류 파손 확인</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 02. 엔진룸 누유·소음 및 소모품 -->
+        <article class="inspect-card">
+          <div class="inspect-card-photo">
+            <img src="inspect-2.jpg" alt="차바요 현장 수입·국산차 엔진룸 정밀 진단" loading="lazy" onerror="this.closest('.inspect-card-photo').style.display='none'" />
+            <span class="inspect-card-step">STEP 02</span>
+            <span class="inspect-card-caption">차바요 현장 · 수입·국산차 엔진룸 정밀 진단</span>
+          </div>
+          <div class="inspect-card-body">
+            <span class="inspect-card-badge">정비사·진단평가사 직접 확인</span>
+            <h3 class="inspect-card-title">② 엔진룸 누유·소음 및 소모품</h3>
+            <p class="inspect-card-desc">엔진과 변속기 주변 누유·누수 여부 및 출고 후 바로 비용이 발생하는 소모품 상태를 꼼꼼히 점검합니다.</p>
+            <ul class="inspect-check-list">
+              <li><span class="check-dot">✓</span><span>헤드커버·타이밍체인 커버·오일팬·미션 오일 누유 점검</span></li>
+              <li><span class="check-dot">✓</span><span>냉각수 보조탱크·라디에이터 호스 누수 및 냉각수 상태 확인</span></li>
+              <li><span class="check-dot">✓</span><span>냉간·열간 시동 진동, 구동 벨트 소음 및 배기가스 확인</span></li>
+              <li><span class="check-dot">✓</span><span>브레이크 오일·엔진오일·타이어 마모·패드 잔존량 점검</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 03. OBD2 스캐너 전자계통·고장코드 -->
+        <article class="inspect-card">
+          <div class="inspect-card-photo">
+            <img src="inspect-3.jpg" alt="차바요 현장 전용 스캐너 고장코드·전자계통 스캔" loading="lazy" onerror="this.closest('.inspect-card-photo').style.display='none'" />
+            <span class="inspect-card-step">STEP 03</span>
+            <span class="inspect-card-caption">차바요 현장 · 전용 스캐너 고장코드·전자계통 스캔</span>
+          </div>
+          <div class="inspect-card-body">
+            <span class="inspect-card-badge">OBD2 스캐너 전자 진단</span>
+            <h3 class="inspect-card-title">③ OBD2 스캐너 전자계통·고장코드</h3>
+            <p class="inspect-card-desc">계기판 경고등이 점등되지 않은 상태에서도 제어 모듈 내부에 저장된 고장코드와 센서 데이터를 확인합니다.</p>
+            <ul class="inspect-check-list">
+              <li><span class="check-dot">✓</span><span>엔진·변속기·ABS·에어백 등 주요 제어 모듈 고장코드(DTC) 스캔</span></li>
+              <li><span class="check-dot">✓</span><span>과거 고장코드 이력 및 경고등 강제 소거 여부 정합성 확인</span></li>
+              <li><span class="check-dot">✓</span><span>인젝터 보정값, DPF 포집량(디젤), 하이브리드 배터리 셀 점검</span></li>
+              <li><span class="check-dot">✓</span><span>배터리 시동 전압 및 알터네이터(발전기) 충전 상태 측정</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 04. 실내 옵션 작동 및 하부 상태 -->
+        <article class="inspect-card">
+          <div class="inspect-card-photo">
+            <img src="inspect-4.jpg" alt="차바요 현장 휠·브레이크·하부 정밀 점검" loading="lazy" onerror="this.closest('.inspect-card-photo').style.display='none'" />
+            <span class="inspect-card-step">STEP 04</span>
+            <span class="inspect-card-caption">차바요 현장 · 휠·브레이크·하부 정밀 점검</span>
+          </div>
+          <div class="inspect-card-body">
+            <span class="inspect-card-badge">현장 조건 맞춤 점검</span>
+            <h3 class="inspect-card-title">④ 실내 옵션 작동 및 하부 상태</h3>
+            <p class="inspect-card-desc">실내 주요 편의·안전장치 작동 여부와 침수 흔적, 현장 여건에 따른 하부 상태를 꼼꼼히 확인합니다.</p>
+            <ul class="inspect-check-list">
+              <li><span class="check-dot">✓</span><span>에어컨 냉방·히터·열선·통풍·전동 시트 등 편의장치 테스트</span></li>
+              <li><span class="check-dot">✓</span><span>내비게이션, 후방카메라, 어라운드뷰, 전동 트렁크·선루프 확인</span></li>
+              <li><span class="check-dot">✓</span><span>안전벨트 끝단·시트 하부 프레임 부식 등 침수 흔적 확인</span></li>
+              <li><span class="check-dot">✓</span><span>지상 하부 부식·누유 확인 (리프트는 협력정비소·판매자 지원 시 가능)</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
 
       <!-- 실제 진단양식 샘플 미리보기 (PC iframe / 모바일 카드 분리) -->
       <div class="report-showcase" id="sample-report-section">
@@ -3725,105 +3787,7 @@
     }
 
     /* ==========================================================================
-       3. 4대 정밀검수 탭 (현장 사진 자동 연결 + 미업로드 시 자동 숨김 폴백)
-       ========================================================================== */
-    const inspectionTabOrder = ['exterior', 'engine', 'scanner', 'interior'];
-
-    const inspectionTabsData = {
-      exterior: {
-        badge: '도막측정기 활용',
-        title: '① 외판 도막·사고 및 교환 이력 정밀검수',
-        desc: '성능기록부에 누락되기 쉬운 판금·재도장 및 주요 골격 수리 흔적을 도막 수치와 육안으로 교차 검증합니다.',
-        image: 'inspect-1.jpg',
-        caption: '차바요 현장 · 도막측정기 외판 정밀 측정',
-        items: [
-          '도막측정기를 활용한 전 패널 도막 두께 수치 비교 (재도장·퍼티 작업 판별)',
-          '펜더·도어·트렁크·후드 체결 볼트 풀림 및 교환 흔적 확인',
-          '필러·인사이드 패널·리어 패널 등 주요 골격 부위 실링 및 용접 흔적 점검',
-          '전면·측후면 유리 생산 연도 일치 여부 및 램프류 파손·습기 확인'
-        ]
-      },
-      engine: {
-        badge: '정비사·진단평가사 직접 확인',
-        title: '② 엔진룸 누유·소음 및 소모품 정밀검수',
-        desc: '엔진과 변속기 주변 누유·누수 여부 및 출고 후 바로 비용이 발생하는 소모품 상태를 꼼꼼히 점검합니다.',
-        image: 'inspect-2.jpg',
-        caption: '차바요 현장 · 수입·국산차 엔진룸 정밀 진단',
-        items: [
-          '헤드커버·타이밍체인 커버·오일팬 및 미션 주변 오일 누유·비침 점검',
-          '냉각수 보조탱크·라디에이터 호스 누수 흔적 및 냉각수 상태 확인',
-          '냉간·열간 시동 시 엔진 아이들링 진동, 구동 벨트 소음 및 배기가스 확인',
-          '브레이크 오일·엔진오일·타이어 마모·브레이크 패드 잔존량 점검'
-        ]
-      },
-      scanner: {
-        badge: 'OBD2 스캐너 전자 진단',
-        title: '③ OBD2 스캐너 전자계통·고장코드 정밀검수',
-        desc: '계기판 경고등이 점등되지 않은 상태에서도 제어 모듈 내부에 저장된 고장코드와 센서 데이터를 확인합니다.',
-        image: 'inspect-3.jpg',
-        caption: '차바요 현장 · 전용 스캐너 고장코드·전자계통 스캔',
-        items: [
-          '엔진·변속기·ABS·에어백 등 주요 제어 모듈 고장코드(DTC) 전체 스캔',
-          '과거 고장코드 이력 및 경고등 강제 소거 여부 정합성 확인',
-          '인젝터 보정값, DPF 포집량(디젤), 하이브리드 배터리 셀 편차 점검',
-          '배터리 시동 전압 및 알터네이터(발전기) 충전 상태 측정'
-        ]
-      },
-      interior: {
-        badge: '현장 조건 맞춤 점검',
-        title: '④ 실내 옵션 작동 및 하부 상태 정밀검수',
-        desc: '실내 주요 편의·안전장치 작동 여부와 침수 흔적, 현장 여건에 따른 하부 상태를 확인합니다.',
-        image: 'inspect-4.jpg',
-        caption: '차바요 현장 · 휠·브레이크·하부 정밀 점검',
-        items: [
-          '에어컨 냉방·히터·열선 및 통풍 시트, 전동 시트 등 실내 편의장치 테스트',
-          '내비게이션, 후방카메라, 어라운드뷰, 전동 트렁크 및 선루프 개폐 확인',
-          '안전벨트 끝단 오염·습기, 시트 하부 프레임 부식 등 침수 흔적 정밀 확인',
-          '지상 하부 부식·누유 확인 (리프트 점검은 협력정비소 방문 또는 판매자 지원·인근 정비소 이용 시 가능)'
-        ]
-      }
-    };
-
-    function handleInspectPhotoError(imgEl) {
-      const wrap = imgEl.closest('.panel-photo-wrap');
-      const grid = imgEl.closest('.panel-content-grid');
-      if (wrap) wrap.style.display = 'none';
-      if (grid) grid.classList.add('no-photo');
-    }
-
-    function switchInspectionTab(key) {
-      const data = inspectionTabsData[key];
-      const currentIdx = inspectionTabOrder.indexOf(key);
-      const prevKey = currentIdx > 0 ? inspectionTabOrder[currentIdx - 1] : null;
-      const nextKey = currentIdx < inspectionTabOrder.length - 1 ? inspectionTabOrder[currentIdx + 1] : null;
-
-      document.querySelectorAll('#inspectionTabs .tab-btn').forEach(function (btn) {
-        btn.classList.toggle('active', btn.dataset.tab === key);
-      });
-      document.getElementById('inspectionPanel').innerHTML =
-        '<span class="panel-badge">' + data.badge + '</span>' +
-        '<h3 class="panel-title">' + data.title + '</h3>' +
-        '<p class="panel-desc">' + data.desc + '</p>' +
-        '<div class="panel-content-grid">' +
-          '<div class="panel-photo-wrap">' +
-            '<img src="' + data.image + '" alt="' + data.caption + '" class="panel-photo-img" loading="lazy" onerror="handleInspectPhotoError(this)" />' +
-            '<span class="panel-photo-caption">' + data.caption + '</span>' +
-          '</div>' +
-          '<div class="check-grid">' +
-            data.items.map(function (text) {
-              return '<div class="check-item"><span class="check-dot">✓</span><span>' + text + '</span></div>';
-            }).join('') +
-          '</div>' +
-        '</div>' +
-        '<div class="panel-nav">' +
-          '<button type="button" class="panel-nav-btn"' + (prevKey ? ' onclick="switchInspectionTab(\'' + prevKey + '\')"' : ' disabled') + '>← 이전 항목</button>' +
-          '<span class="panel-step-indicator">' + (currentIdx + 1) + ' / ' + inspectionTabOrder.length + '</span>' +
-          '<button type="button" class="panel-nav-btn"' + (nextKey ? ' onclick="switchInspectionTab(\'' + nextKey + '\')"' : ' disabled') + '>다음 항목 →</button>' +
-        '</div>';
-    }
-
-    /* ==========================================================================
-       4. 모바일 요금표 탭, 리뷰 펼치기/접기, FAQ, 모달(지연 로드)
+       3. 모바일 요금표 탭, 리뷰 펼치기/접기, FAQ, 모달(지연 로드)
        ========================================================================== */
     function switchPricingTab(type) {
       const isDomestic = type === 'domestic';
@@ -3861,7 +3825,7 @@
     }
 
     /* ==========================================================================
-       5. 상담 신청 폼 제출 및 클립보드 자동 복사
+       4. 상담 신청 폼 제출 및 클립보드 자동 복사
        ========================================================================== */
     function submitConsultForm(e) {
       e.preventDefault();
@@ -3932,7 +3896,6 @@
     /* 초기 렌더링 */
     renderGrades();
     updateEstimate();
-    switchInspectionTab('exterior');
   </script>
 </body>
 </html>
