@@ -735,6 +735,10 @@
       }
     }
 
+    .section-title .accent {
+      color: var(--brand-blue);
+    }
+
     .section-subtitle {
       font-size: 15px;
       color: var(--slate-600);
@@ -3154,7 +3158,7 @@
         차바요 정밀검수 생생 후기
       </h2>
       <p class="section-subtitle">
-        비대면 원거리 검수부터 현장 구매동행까지, 실제 이용 고객의 후기를 확인해 보세요. 후기 원문은 네이버 플레이스에서도 확인할 수 있습니다.
+        비대면 원거리 검수부터 현장 구매동행까지, 실제 이용 고객의 후기를 확인해 보세요. 아래 4건은 숨고에 남겨주신 후기입니다.
       </p>
 
       <div class="swipe-guide">← 좌우로 밀어 실제 후기 확인 →</div>
@@ -3166,7 +3170,7 @@
           <div>
             <div class="review-top">
               <div class="review-badge-group">
-                <span class="review-tag verified">결제인증</span>
+                <span class="review-tag verified">숨고 · 결제인증</span>
                 <span class="review-date">2026.09.21</span>
               </div>
               <span class="review-stars">★ 5.0</span>
@@ -3192,7 +3196,7 @@
           <div>
             <div class="review-top">
               <div class="review-badge-group">
-                <span class="review-tag">실제 리뷰</span>
+                <span class="review-tag">숨고 리뷰</span>
                 <span class="review-date">2026.10.19</span>
               </div>
               <span class="review-stars">★ 5.0</span>
@@ -3218,7 +3222,7 @@
           <div>
             <div class="review-top">
               <div class="review-badge-group">
-                <span class="review-tag">실제 리뷰</span>
+                <span class="review-tag">숨고 리뷰</span>
                 <span class="review-date">2026.11.21</span>
               </div>
               <span class="review-stars">★ 5.0</span>
@@ -3244,7 +3248,7 @@
           <div>
             <div class="review-top">
               <div class="review-badge-group">
-                <span class="review-tag">실제 리뷰</span>
+                <span class="review-tag">숨고 리뷰</span>
                 <span class="review-date">2026.11.22</span>
               </div>
               <span class="review-stars">★ 5.0</span>
@@ -3707,6 +3711,12 @@
           '광양', '여수', '고흥', '완도', '해남', '진도', '신안'
         ]
       },
+      unknown: {
+        fee: null,
+        shortLabel: '권역 확인 필요',
+        feeText: '상담 문의',
+        cities: []
+      },
       island: {
         fee: null,
         shortLabel: '도서산간',
@@ -3761,55 +3771,41 @@
       updateEstimate();
     }
 
+    // 부산 구 이름은 다른 도시에도 있어, 시·군 이름이 없을 때만 적용
+    const sharedDistricts = ['남구', '동구', '북구', '서구', '중구', '강서'];
+
+    function findRegion(q) {
+      const tierKeys = ['free', '30k', '50k', '60k', 'island'];
+      function search(test) {
+        for (let i = 0; i < tierKeys.length; i++) {
+          const city = travelTiers[tierKeys[i]].cities.find(test);
+          if (city) return { tier: tierKeys[i], city: city };
+        }
+        return null;
+      }
+
+      // 이름이 겹치거나 광역시에 속한 외곽 지역
+      if (q.indexOf('강원') !== -1 && q.indexOf('고성') !== -1) return { tier: '60k', city: '강원고성' };
+      if (q.indexOf('강화') !== -1) return { tier: '30k', city: '강화' };
+      if (q.indexOf('군위') !== -1) return { tier: '30k', city: '군위' };
+
+      return search(function (c) { return sharedDistricts.indexOf(c) === -1 && q.indexOf(c) !== -1; })
+        || search(function (c) { return q.indexOf(c) !== -1; })
+        || (q.length >= 2 ? search(function (c) {
+          return c !== '강원고성' && c !== '경남고성' && c.indexOf(q) !== -1;
+        }) : null);
+    }
+
     // 검색 입력 시 화면 자동 스크롤 없이 전국 시·군·구 즉시 매칭
     function handleRegionSearch(rawValue) {
       const q = rawValue.trim().replace(/\s+/g, '');
-      if (!q) {
-        matchedCityName = '';
-        updateEstimate();
-        return;
-      }
+      const found = q ? findRegion(q) : { tier: 'free', city: '' };
 
-      const tierKeys = ['free', '30k', '50k', '60k', 'island'];
-      let foundTier = null;
-      let foundCity = '';
-
-      for (let i = 0; i < tierKeys.length; i++) {
-        const key = tierKeys[i];
-        const cities = travelTiers[key].cities;
-        for (let j = 0; j < cities.length; j++) {
-          const c = cities[j];
-          if (q === c || q.indexOf(c) !== -1) {
-            foundTier = key;
-            foundCity = c;
-            break;
-          }
-        }
-        if (foundTier) break;
-      }
-
-      if (!foundTier && q.length >= 2) {
-        for (let i = 0; i < tierKeys.length; i++) {
-          const key = tierKeys[i];
-          const cities = travelTiers[key].cities;
-          for (let j = 0; j < cities.length; j++) {
-            const c = cities[j];
-            if (c.indexOf(q) !== -1) {
-              foundTier = key;
-              foundCity = c;
-              break;
-            }
-          }
-          if (foundTier) break;
-        }
-      }
-
-      if (foundTier) {
-        currentTierKey = foundTier;
-        matchedCityName = foundCity;
-        highlightSubcard(foundTier);
-        updateEstimate();
-      }
+      currentTierKey = found ? found.tier : 'unknown';
+      matchedCityName = found ? found.city : '';
+      if (found && found.city === '고성') matchedCityName = '경남 고성, 강원은 "강원 고성" 입력';
+      highlightSubcard(currentTierKey);
+      updateEstimate();
     }
 
     function toggleInlineTravelAcc() {
