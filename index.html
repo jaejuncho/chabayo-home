@@ -651,6 +651,8 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
       padding-top: 10px;
       margin-top: 8px;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
@@ -666,6 +668,10 @@
       font-size: 23px;
       font-weight: 800;
       color: var(--sky-accent);
+      margin-left: auto;
+      text-align: right;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .estimate-subnote {
@@ -2687,7 +2693,7 @@
                 <button type="button" class="tier-subcard" data-tier="island" onclick="selectTierFromSubcard('island')">
                   <div class="tier-subcard-top">
                     <span class="tier-subcard-name">도서산간</span>
-                    <span class="tier-subcard-price">별도 문의</span>
+                    <span class="tier-subcard-price">별도 상담</span>
                   </div>
                   <div class="tier-subcard-desc">제주도(제주시·서귀포시)·울릉도 및 도서산간 지역</div>
                 </button>
@@ -3531,7 +3537,23 @@
         <form id="consultForm" onsubmit="submitConsultForm(event)">
           <div class="dark-form-group">
             <label class="dark-form-label" for="formCar">차종·연식 <span>*</span></label>
-            <input type="text" id="formCar" class="dark-input" required placeholder="예: 쏘렌토 하이브리드 2022년식 (국산차 준대형)" />
+            <input type="text" id="formCar" class="dark-input" required placeholder="예: 쏘렌토 하이브리드 2022년식" oninput="syncConsultGrade()" />
+          </div>
+
+          <div class="dark-form-group">
+            <label class="dark-form-label" for="formGrade">차량 요금 등급 <small style="color: var(--slate-400); font-weight: 500;">(선택)</small></label>
+            <select id="formGrade" class="dark-select" onchange="this.dataset.source = 'manual'">
+              <option value="">요금표 예시로 자동 확인 · 모를 경우 그대로</option>
+            </select>
+          </div>
+
+          <div class="dark-form-group">
+            <label class="dark-form-label" for="formTrade">거래 유형 <small style="color: var(--slate-400); font-weight: 500;">(선택)</small></label>
+            <select id="formTrade" class="dark-select">
+              <option value="">상담 시 확인</option>
+              <option value="매매상사">매매상사 차량</option>
+              <option value="개인 거래(직거래)">개인 거래(직거래) 차량</option>
+            </select>
           </div>
 
           <div class="dark-form-group">
@@ -3746,7 +3768,7 @@
       island: {
         fee: null,
         shortLabel: '도서산간',
-        feeText: '별도 문의',
+        feeText: '별도 상담',
         cities: ['제주', '서귀포', '울릉', '도서', '산간']
       }
     };
@@ -3758,6 +3780,97 @@
 
     function formatKRW(num) {
       return num.toLocaleString('ko-KR') + '원';
+    }
+
+    function formatEstimate(grade, tier, includeDetail = false) {
+      if (!grade) return '차량 등급 확인 후 상담';
+      if (!tier || tier.fee === null) {
+        const suffix = includeDetail ? ' (' + (tier && tier.shortLabel === '도서산간' ? '별도 상담' : '상담 문의') + ')' : '';
+        return formatKRW(grade.price) + ' + 출장비' + suffix;
+      }
+      return formatKRW(grade.price + tier.fee);
+    }
+
+    // 요금표에 명시된 대표 차종만 자동 확인. 분류가 불명확하면 자동 금액을 확정하지 않음.
+    const modelGradeAliases = {
+      d_compact: ['모닝', '레이', '캐스퍼'],
+      d_small: ['코나', '베뉴', '엑센트'],
+      d_mid: ['아반떼', 'K3', '쏘나타', '소나타', 'K5', '투싼', '스포티지'],
+      d_semi_large: ['그랜저', 'K8', '싼타페', '쏘렌토'],
+      d_large: ['제네시스', 'K9', '팰리세이드', '카니발'],
+      i_compact: ['스마트', '피아트 500'],
+      i_small: ['미니', 'A클래스', '1시리즈', '2시리즈', 'A3'],
+      i_mid: ['C클래스', '3시리즈', '4시리즈', 'A4', 'GLC', 'X3'],
+      i_semi_large: ['E클래스', '5시리즈', 'A6', 'GLE', 'X5', '모델3', '모델Y', 'Model 3', 'Model Y'],
+      i_large: ['S클래스', '7시리즈', 'A8', 'GLS', 'X7', '모델S', '모델X', 'Model S', 'Model X'],
+      i_sports: ['포르쉐', 'Porsche', 'BMW M', 'M2', 'M3', 'M4', 'M5', 'M6', 'M8', 'AMG GT', '머스탱', 'G바겐'],
+      i_super: ['페라리', 'Ferrari', '람보르기니', 'Lamborghini', '맥라렌', 'McLaren', '벤틀리', 'Bentley']
+    };
+
+    function getGradeById(id) {
+      for (const origin of ['domestic', 'import']) {
+        const grade = vehiclePrices[origin].find(g => g.id === id);
+        if (grade) return grade;
+      }
+      return null;
+    }
+
+    function inferFormGrade(car) {
+      // 차종명에 붙는 연식·트림을 허용하되 짧은 이름이 다른 모델의 일부로 매칭되지 않도록 경계를 검사.
+      const text = car.normalize('NFKC').replace(/\s+/g, ' ').trim();
+      const hits = new Set();
+      if (/포르쉐|\bPorsche\b/i.test(text)) hits.add('i_sports');
+      for (const [id, aliases] of Object.entries(modelGradeAliases)) {
+        for (const alias of aliases) {
+          const pattern = Array.from(alias).map(ch => ch === ' ' ? '\\s*' : ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('');
+          const ascii = /^[A-Za-z0-9 ]+$/.test(alias);
+          const boundary = ascii ? 'A-Za-z0-9' : '\\p{L}\\p{N}';
+          if (new RegExp('(^|[^' + boundary + '])' + pattern + '(?=$|[^' + boundary + '])', 'iu').test(text)) {
+            hits.add(id);
+            break;
+          }
+        }
+      }
+      return hits.size === 1 ? getGradeById([...hits][0]) : null;
+    }
+
+    function renderFormGrades() {
+      const select = document.getElementById('formGrade');
+      const groups = [['domestic', '국산차'], ['import', '수입차']];
+      select.innerHTML = '<option value="">요금표 예시로 자동 확인 · 모를 경우 그대로</option>' +
+        groups.map(([origin, label]) => '<optgroup label="' + label + '">' +
+          vehiclePrices[origin].map(g => '<option value="' + g.id + '">' + label + ' ' + g.name + ' — ' + formatKRW(g.price) + '</option>').join('') +
+          '</optgroup>').join('');
+    }
+
+    function syncConsultGrade() {
+      const select = document.getElementById('formGrade');
+      const inferred = inferFormGrade(document.getElementById('formCar').value);
+      if (inferred) {
+        select.value = inferred.id;
+        select.dataset.source = 'auto';
+      } else if (select.dataset.source === 'auto') {
+        select.value = '';
+        select.dataset.source = '';
+      }
+    }
+
+    function getConsultGrade(car) {
+      const selected = getGradeById(document.getElementById('formGrade').value);
+      const inferred = inferFormGrade(car);
+      // 수동 선택이 명시된 차량과 충돌하면 임의 요금을 생성하지 않음.
+      if (selected && inferred && selected.id !== inferred.id) return null;
+      return inferred || selected;
+    }
+
+    function getConsultTier(location) {
+      const q = location.trim().replace(/\s+/g, '');
+      if (!q) return travelTiers.unknown;
+      // 계산기에서 직접 선택하고 넘겨 보낸 권역 이름도 동일 금액으로 처리.
+      const explicit = Object.values(travelTiers).find(t => t.shortLabel.replace(/\s+/g, '') === q);
+      if (explicit) return explicit;
+      const found = findRegion(q);
+      return found ? travelTiers[found.tier] : travelTiers.unknown;
     }
 
     function renderGrades() {
@@ -3810,7 +3923,8 @@
         return null;
       }
 
-      // 이름이 겹치거나 광역시에 속한 외곽 지역
+      // 도서산간 및 광역시 외곽 지역을 일반 시명보다 먼저 확인
+      if (q.indexOf('제주') !== -1 || q.indexOf('서귀포') !== -1) return { tier: 'island', city: q.indexOf('서귀포') !== -1 ? '서귀포' : '제주' };
       if (q.indexOf('강원') !== -1 && q.indexOf('고성') !== -1) return { tier: '60k', city: '강원고성' };
       if (q.indexOf('강화') !== -1) return { tier: '30k', city: '강화' };
       if (q.indexOf('군위') !== -1) return { tier: '30k', city: '군위' };
@@ -3860,11 +3974,7 @@
       document.getElementById('baseFeeDisplay').textContent = formatKRW(gradeObj.price);
       document.getElementById('travelFeeDisplay').textContent = tierObj.feeText;
 
-      if (tierObj.fee === null) {
-        document.getElementById('totalFeeDisplay').textContent = formatKRW(gradeObj.price) + ' + 별도';
-      } else {
-        document.getElementById('totalFeeDisplay').textContent = formatKRW(gradeObj.price + tierObj.fee);
-      }
+      document.getElementById('totalFeeDisplay').textContent = formatEstimate(gradeObj, tierObj);
 
       const originName = currentOrigin === 'domestic' ? '국산차' : '수입차';
       const regionSuffix = matchedCityName ? tierObj.shortLabel + '(' + matchedCityName + ')' : tierObj.shortLabel;
@@ -3880,21 +3990,20 @@
           return g.id === gradeId;
         }) || vehiclePrices[currentOrigin][0];
         const tierObj = travelTiers[currentTierKey] || travelTiers.free;
-        const originName = currentOrigin === 'domestic' ? '국산차' : '수입차';
         const regionSearchEl = document.getElementById('regionSearch');
         const typedRegion = regionSearchEl ? regionSearchEl.value.trim() : '';
 
-        // 폼에 존재하는 필드만 안전하게 값 반영
-        const formTradeEl = document.getElementById('formTrade');
-        if (formTradeEl) {
-          formTradeEl.value = currentTrade === '매매상사' ? '매매상사 차량' : '개인 거래(직거래) 차량';
-        }
+        // 거래 유형과 등급을 명시적으로 상담 양식에 넘김.
+        document.getElementById('formTrade').value = currentTrade;
+        const formGradeEl = document.getElementById('formGrade');
+        formGradeEl.value = gradeObj.id;
+        formGradeEl.dataset.source = 'calculator';
 
         const formCarEl = document.getElementById('formCar');
+        // 등급은 선택 필드에 반영하므로 차량명·연식 칸에 가짜 값(등급 접두어)을 채우지 않음.
+        // 이미 고객이 입력한 차량명·연식은 유지.
         if (formCarEl) {
-          formCarEl.value = formTradeEl
-            ? '[' + originName + ' / ' + gradeObj.name + '] '
-            : '[' + originName + ' / ' + gradeObj.name + ' / ' + currentTrade + '] ';
+          formCarEl.value = formCarEl.value.replace(/^\[(?:국산차|수입차)\s*\/[^\]]+\]\s*/, '').trim();
         }
 
         const formLocationEl = document.getElementById('formLocation');
@@ -3967,34 +4076,25 @@
     function submitConsultForm(e) {
       e.preventDefault();
       try {
-        const formNameEl = document.getElementById('formName');
-        const formPhoneEl = document.getElementById('formPhone');
-        const formTradeEl = document.getElementById('formTrade');
-        const formCarEl = document.getElementById('formCar');
-        const formLocationEl = document.getElementById('formLocation');
-        const formDateEl = document.getElementById('formDate');
-        const formCarUrlEl = document.getElementById('formCarUrl');
-        const totalFeeEl = document.getElementById('totalFeeDisplay');
+        const trade = document.getElementById('formTrade').value;
+        const car = document.getElementById('formCar').value.trim();
+        const loc = document.getElementById('formLocation').value.trim();
+        const date = document.getElementById('formDate').value.trim();
+        const carUrl = document.getElementById('formCarUrl').value.trim();
+        const grade = getConsultGrade(car);
+        const tier = getConsultTier(loc);
+        const totalEst = formatEstimate(grade, tier, true);
 
-        const name = formNameEl ? formNameEl.value.trim() : '';
-        const phone = formPhoneEl ? formPhoneEl.value.trim() : '';
-        const trade = formTradeEl ? formTradeEl.value : currentTrade;
-        const car = formCarEl ? formCarEl.value.trim() : '';
-        const loc = formLocationEl ? formLocationEl.value.trim() : '';
-        const date = formDateEl ? formDateEl.value.trim() : '';
-        const carUrl = formCarUrlEl ? formCarUrlEl.value.trim() : '';
-        const totalEst = totalFeeEl ? totalFeeEl.textContent : '';
-
-        // 존재하는 입력값만 정리해 문의 양식 생성
+        // 양식에 실제 입력된 등급과 지역 기준으로 재계산.
         const lines = ['[차바요 중고차 출장 정밀검수 상담 신청]'];
-        if (name) lines.push('• 성함: ' + name);
-        if (phone) lines.push('• 연락처: ' + phone);
-        if (trade) lines.push('• 거래 유형: ' + trade);
+        lines.push('• 거래 유형: ' + (trade || '상담 시 확인'));
         if (car) lines.push('• 차종·연식: ' + car);
+        if (grade) lines.push('• 요금 등급: ' + (grade.id.startsWith('d_') ? '국산차 ' : '수입차 ') + grade.name);
         if (loc) lines.push('• 차량 위치: ' + loc);
         if (date) lines.push('• 희망 방문 일시: ' + date);
         if (carUrl) lines.push('• 차량 URL: ' + carUrl);
-        if (totalEst) lines.push('• 계산기 예상 비용: ' + totalEst);
+        if (!grade && tier.fee === null) lines.push('• 출장비: ' + tier.feeText);
+        lines.push('• 계산기 예상 비용: ' + totalEst);
 
         const text = lines.join('\n');
 
@@ -4010,7 +4110,9 @@
         document.body.appendChild(ta);
         ta.select();
         try {
-          document.execCommand('copy');
+          if (!document.execCommand('copy')) {
+            throw new Error('클립보드 복사 실패');
+          }
           const statusEl = document.getElementById('copyStatusTitle');
           if (statusEl) {
             statusEl.textContent =
@@ -4032,6 +4134,7 @@
 
     /* 초기 렌더링 */
     renderGrades();
+    renderFormGrades();
     updateEstimate();
   </script>
 </body>
