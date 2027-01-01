@@ -10,9 +10,13 @@
 <meta content="5HbOLaPx8FSzQ2fqcnj2IPV-KZG2WiOnzcIPZ4SHEqA" name="google-site-verification"/>
 <meta content="GzxXBoEhwybthbeKps-q5YEveLMWx4xw7lORHsSGMaI" name="business-profile-verification"/>
 <link href="https://www.chabayo.com/" rel="canonical"/>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"/>
+<link rel="icon" type="image/png" href="favicon-96.png" sizes="96x96"/>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any"/>
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180"/>
 <!-- 카카오톡·네이버·SNS 링크 공유 미리보기 (Open Graph) -->
 <meta content="website" property="og:type"/>
-<meta content="차바요" property="og:site_name">
+<meta content="차바요" property="og:site_name"/>
 <meta content="차바요 | 좋은 차를 고르는 과정, 차바요가 함께합니다" property="og:title"/>
 <meta content="중고차 구매 전 현장 검수부터 구매 후 차량 상태 확인까지. 실제 검수 사진과 웹 진단 리포트로 차량 상태를 설명합니다." property="og:description"/>
 <meta content="https://www.chabayo.com/" property="og:url"/>
@@ -2926,8 +2930,68 @@
     @media(max-width:364px) {
       #choice-viewer button { padding-inline:8px; font-size:12.5px; }
     }
+    /* 첫 화면과 예상 비용 */
+    .hero-desc { word-break:keep-all; text-wrap:pretty; }
+    .hero-desc strong { display:block; margin-bottom:6px; font-size:clamp(15px,1.24vw,17px); text-wrap:balance; }
+    .hero-desc .hero-fee { display:block; color:#c1d7ed; font-size:13px; margin-top:4px; }
+    .hero-desc .hero-after-note { display:block; margin-top:10px; }
+    .hero-find a { padding-block:6px; }
+    .before-fee { margin-bottom:12px; }
+    .region-match-badge { line-height:1.55; word-break:keep-all; }
+    .region-match-badge[data-state="pending"] { color:#405775; background:#f5f8fc; border-color:#e2e8f0; }
+    .estimate-total-row { flex-wrap:wrap; gap:4px 10px; }
+    .estimate-total-value { margin-left:auto; white-space:nowrap; }
+    .estimate-total-value[data-separate="true"] { font-size:clamp(17px,4.45vw,20px); }
+    .estimate-card .estimate-subnote { color:#b2c3d9; }
+    .estimate-card .calc-input::placeholder { color:#62728a; }
+    #quick-estimate-card .calc-select { text-overflow:ellipsis; }
+    #consult-form-section #appliedEstimate { word-break:keep-all; }
+    .consult-fields > div { min-width:0; }
+    .consult-fields .field-label { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px; margin-bottom:7px; min-height:35px; }
+    .consult-fields .field-label .dark-form-label { margin:0; line-height:1.45; }
+    .quick-answer { padding:6px 10px; border:1px solid #436481; border-radius:9px; background:#142c45; font:inherit; font-size:12.5px; font-weight:700; color:#b2e4ff; display:inline-flex; gap:5px; align-items:center; min-height:35px; cursor:pointer; }
+    .quick-answer::before { content:"+"; font-size:15px; line-height:1; }
+    .quick-answer:hover { background:#1b3c60; }
+    .quick-answer[aria-pressed=true] { color:#082741; border-color:#99dcff; background:#aee6ff; }
+    .quick-answer[aria-pressed=true]::before { content:"✓"; }
+    #consult-form-section .quick-hint { font-size:13px; line-height:1.6; color:#bde6ff; margin:-3px 0 17px; word-break:keep-all; }
+    .section[id] { scroll-margin-top:18px; }
+    #before-after { scroll-margin-top:42px; }
+    #compensation-faq { scroll-margin-top:86px; overflow:clip; }
+    .compensation-link { display:inline-flex; align-items:center; font-size:14px; font-weight:750; color:#1552b7; margin-top:8px; min-height:40px; }
+    .compensation-link:hover { text-decoration:underline; text-underline-offset:3px; }
+    .compensation-rules { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:9px 18px; line-height:1.65; margin:4px 0 14px; word-break:keep-all; }
+    .compensation-rules dt { color:#11243e; font-weight:800; }
+    .compensation-contact { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .compensation-contact a { padding:10px 13px; color:#134fb2; background:#eaf2ff; border-radius:10px; text-decoration:none; font-size:13px; }
+    .compensation-contact a:hover { text-decoration:underline; }
+    @media (min-width:768px) { .selection-budget label { display:flex; align-items:center; min-height:35px; margin-bottom:7px; } }
+    @media (max-width:767px) {
+      .hero-find { margin-bottom:15px; }
+      .hero-desc strong { font-size:clamp(14px,4.12vw,16px); }
+      .calc-input,.calc-select { font-size:16px; }
+      .calc-input::placeholder { font-size:13px; }
+      #real-cases { padding-top:40px; scroll-margin-top:44px; }
+      .compensation-rules { gap:7px 12px; }
+      .compensation-contact { gap:6px; }
+      .compensation-contact a { font-size:12.5px; padding:10px; }
+    }
+    @media(max-width:360px) {
+      .quick-answer { padding:6px 8px; font-size:12px; }
+      .compensation-rules { grid-template-columns:minmax(0,1fr); gap:2px; }
+      .compensation-rules dd { margin-bottom:7px; }
+      .compensation-contact a { flex:1 0 100%; text-align:center; }
+    }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+    #consultEstimate, #estimateChanged { min-height:86px; margin-top:16px; }
+    #consultEstimate { display:grid; grid-template-columns:minmax(0,1fr) auto; align-content:center; gap:6px; }
+    #estimateChanged { padding:12px 14px; background:#332c22; border:1px solid #655138; border-radius:12px; font-size:13px; }
+    #consult-form-section #estimateChanged[hidden], #consult-form-section #consultEstimate[hidden] {display:none !important;}
+    #appliedEstimate { font-size:13px; line-height:1.55; }
+    #removeEstimate { white-space:nowrap; }
 </style>
-</meta><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "차바요", "url": "https://www.chabayo.com/", "telephone": "0502-1939-9997", "description": "부산·울산·경남 출장 및 전국 비대면 중고차 검수·구매동행 서비스", "areaServed": [{"@type": "AdministrativeArea", "name": "부산광역시"}, {"@type": "AdministrativeArea", "name": "울산광역시"}, {"@type": "AdministrativeArea", "name": "경상남도"}, {"@type": "Country", "name": "대한민국"}], "sameAs": ["https://blog.naver.com/cha_ba_yo", "https://www.instagram.com/cha.ba.yo/", "https://www.threads.com/@cha.ba.yo", "https://www.chabayo.com/"]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "차바요", "url": "https://www.chabayo.com/", "telephone": "0502-1939-9997", "description": "부산·울산·경남 출장 및 전국 비대면 중고차 검수·구매동행 서비스", "areaServed": [{"@type": "AdministrativeArea", "name": "부산광역시"}, {"@type": "AdministrativeArea", "name": "울산광역시"}, {"@type": "AdministrativeArea", "name": "경상남도"}, {"@type": "Country", "name": "대한민국"}], "sameAs": ["https://blog.naver.com/cha_ba_yo", "https://www.instagram.com/cha.ba.yo/", "https://www.threads.com/@cha.ba.yo", "https://www.chabayo.com/"]}</script></head>
 <body>
 <!-- 1. 상단 스티키 헤더 -->
 <header class="site-header">
@@ -2963,13 +3027,14 @@
 </div>
 <h1 class="hero-title">좋은 차를 고르는 과정,<br/><span class="hero-accent">차바요가 함께합니다.</span></h1>
 <p class="hero-desc">
-  <strong>검수비에 차량 찾기 서비스가 포함됩니다.</strong><br/>
-  검수비 결제 후 예산과 조건에 맞는 매물을 보통 3~5대 추려 드립니다. 고르신 차는 현장에서 점검하고, 계약 전에 짚어야 할 문제와 구매 후 정비할 부분을 설명합니다.<br/>
+  <strong>차량 찾기부터 현장 검수까지, 검수비 한 번으로.</strong>
+  예산과 조건에 맞는 매물을 보통 3~5대 추려 드립니다. 그중 고르신 한 대를 현장에서 직접 점검합니다.
+  <span class="hero-fee">검수비 결제 후 시작하며, 지역에 따라 출장비가 추가됩니다.</span>
   <span class="hero-after-note">이미 고른 차의 검수와 구매 후 점검도 가능합니다.</span>
 </p>
 <p class="hero-find">아직 차를 못 고르셨나요? <a class="hero-quick-find" href="#consult-form-section" data-open-selection>차량 찾기 상담 ↗</a></p>
 <div class="hero-cta-row"><a class="btn-hero-primary" href="#real-cases">실제 검수 사례 보기</a><a class="btn-hero-outline" href="#quick-estimate-card">검수 비용 확인하기</a></div>
-<div class="hero-field-proof"><img alt="차바요 검수 담당자가 차량 엔진룸을 현장에서 확인하는 모습" loading="lazy" onerror="this.parentElement.style.display='none'" src="inspect-2.jpg"/><span>실제 차바요 현장 검수 사진</span></div></div>
+<div class="hero-field-proof"><img alt="차바요 검수 담당자가 차량 엔진룸을 현장에서 확인하는 모습" loading="eager" fetchpriority="high" onerror="this.parentElement.style.display='none'" src="inspect-2.jpg" decoding="async" width="1440" height="811"/><span>실제 차바요 현장 검수 사진</span></div></div>
 <!-- 우측 화이트 '3초 예상 요금 확인' 계산기 카드 -->
 <div class="estimate-card" id="quick-estimate-card">
 <div class="estimate-header">
@@ -3013,16 +3078,16 @@
 <div class="calc-group">
 <label class="calc-label" for="regionSearch">4. 방문 지역 검색 및 출장비 권역</label>
 <div class="region-search-wrap">
-<input class="calc-input" id="regionSearch" oninput="handleRegionSearch(this.value)" placeholder="방문 지역 입력 (예: 부산, 김해, 창원, 울산, 진주, 통영)" type="text"/>
-<div class="region-match-badge" id="regionMatchBadge">📍 적용 권역: 무료 권역 (부산 · 0원)</div>
+<input class="calc-input" id="regionSearch" oninput="handleRegionSearch(this.value)" placeholder="시·군 입력 (예: 부산, 울산 남구, 제주)" type="text" maxlength="120" aria-describedby="regionMatchBadge"/>
+<div class="region-match-badge" id="regionMatchBadge" data-state="pending" role="status">차량이 있는 지역을 입력하면 출장비를 확인할 수 있습니다.</div>
 <!-- 4번 바로 아래 출장비 아코디언 (이중 스크롤 완전 제거) -->
 <div class="inline-travel-acc" id="inlineTravelAcc">
-<button aria-expanded="false" class="inline-travel-acc-btn" id="inlineTravelAccBtn" onclick="toggleInlineTravelAcc()" type="button">
-<span>📍 지역별 출장 추가비 안내 (무료 · 3만 · 5만 · 6만)</span>
+<button aria-expanded="false" class="inline-travel-acc-btn" id="inlineTravelAccBtn" aria-controls="inlineTravelBody" onclick="toggleInlineTravelAcc()" type="button">
+<span>📍 지역별 출장비 안내 (무료~6만 원·도서 별도)</span>
 <span class="inline-travel-arrow" id="inlineTravelArrow">▾</span>
 </button>
 <div class="inline-travel-body" id="inlineTravelBody">
-<button class="tier-subcard active" data-tier="free" onclick="selectTierFromSubcard('free')" type="button">
+<button class="tier-subcard" data-tier="free" onclick="selectTierFromSubcard('free')" type="button">
 <div class="tier-subcard-top">
 <span class="tier-subcard-name">무료 권역</span>
 <span class="tier-subcard-price">0원 (무료)</span>
@@ -3069,84 +3134,22 @@
 </div>
 <div class="estimate-row">
 <span>지역별 출장 추가비</span>
-<strong id="travelFeeDisplay">0원 (무료)</strong>
+<strong id="travelFeeDisplay">지역 입력 전</strong>
 </div>
 <div class="estimate-total-row">
 <span class="estimate-total-label">예상 총 검수 비용</span>
-<span class="estimate-total-value" id="totalFeeDisplay">100,000원</span>
+<span class="estimate-total-value" id="totalFeeDisplay" data-separate="true" aria-live="polite">100,000원 + 출장비</span>
 </div>
 <p class="estimate-subnote" id="estimateNoteDisplay">
-            • 국산차(경형) · 매매상사 · 무료 권역(부산) 기준
+            국산차(경형) · 매매상사 · 지역 미입력
           </p>
 </div>
 <p class="before-fee">현장 검수 후 다른 차량을 검수하면 <strong>검수비 10% 할인</strong>을 받으실 수 있습니다. 위 금액은 할인 전 기준입니다.</p>
 <button class="btn-apply-calc" onclick="applyEstimateToForm()" type="button">
-          이 조건으로 상담 신청하기 →
+          이 조건으로 검수 상담하기 ↗
         </button>
 </div>
 </div>
-</section>
-<section class="section why-section" id="why-chabayo" aria-labelledby="why-title">
-  <div class="container">
-    <span class="eyebrow-pill">서비스 소개</span>
-    <h2 class="section-title" id="why-title">차바요를 선택하는 이유</h2>
-    <div class="why-grid">
-      <article class="why-card">
-        <span class="why-num">01</span>
-        <h3>차량 선택부터 함께</h3>
-        <p>예산과 원하는 조건을 알려 주세요. 검수비 결제 후 비교해 볼 매물을 보통 3~5대 추려 드립니다.</p>
-      </article>
-      <article class="why-card">
-        <span class="why-num">02</span>
-        <h3>구매자 관점의 검수</h3>
-        <p>판매자의 설명과 실제 차량 상태를 비교하고, 계약 전에 다시 확인할 부분을 짚어 드립니다.</p>
-      </article>
-      <article class="why-card">
-        <span class="why-num">03</span>
-        <h3>정비비와 가격 협의</h3>
-        <p>당장 손볼 부분과 나중에 교체해도 될 소모품을 구분하고, 수리비를 근거로 가격 협의를 돕습니다.</p>
-      </article>
-      <article class="why-card">
-        <span class="why-num">04</span>
-        <h3>검수 후에도 상담</h3>
-        <p>현장 사진과 웹 진단 리포트를 보내 드립니다. 구매 후 문제가 생기면 확인할 내용과 대응 방법을 안내합니다.</p>
-      </article>
-    </div>
-  </div>
-</section>
-<section class="section" id="before-after" aria-labelledby="service-title">
-  <div class="container">
-    <h2 class="section-title" id="service-title">지금 어떤 단계에 계신가요?</h2>
-    <div class="service-paths">
-      <article id="vehicle-search" class="service-search">
-        <span class="service-step">차량 찾기</span>
-        <h3>아직 살 차를 못 정하셨나요?</h3>
-        <p>희망 예산과 차종, 색상, 옵션이나 등급을 알려 주세요. 차량 찾기 비용은 검수비에 포함됩니다.</p>
-        <ol class="search-steps">
-          <li>희망 조건 상담</li>
-          <li>검수비 안내 및 결제</li>
-          <li>조건에 맞는 매물 선별 <strong>보통 3~5대</strong></li>
-          <li>고객이 검수할 차량 선택</li>
-          <li>현장 검수와 구매 판단 상담</li>
-        </ol>
-        <a class="btn-header-cta" href="#consult-form-section" data-open-selection>차량 찾기 상담 신청</a>
-        <p class="service-cost">지역에 따라 출장비가 별도로 적용됩니다.</p>
-      </article>
-      <article class="service-stage">
-        <span class="service-step">계약 전 검수</span>
-        <h3>마음에 든 차가 있어요</h3>
-        <p>사고·수리 흔적과 누유, 고장코드 등을 확인합니다. 판매자와 협의할 내용과 성능보증보험 적용 여부를 확인할 항목을 알려 드립니다.</p>
-        <a class="btn-header-cta" href="#consult-form-section" data-inspection-stage="before">계약 전 검수 상담</a>
-      </article>
-      <article class="service-stage">
-        <span class="service-step">구매 후 점검</span>
-        <h3>이미 차를 구매했어요</h3>
-        <p>운행 중 신경 쓰이는 증상이나 차량 상태를 점검합니다. 매매업체에서 구입한 차량은 성능보증보험 접수 방법도 안내해 드립니다.</p>
-        <a class="btn-header-cta" href="#consult-form-section" data-inspection-stage="after">구매 후 점검 상담</a>
-      </article>
-    </div>
-    <p class="service-note">성능보증기간은 인도일부터 30일 또는 2,000km 중 먼저 도달할 때까지가 최소 기준이며, 보상 여부는 보험 약관에 따라 다릅니다. 개인 직거래 차량은 해당되지 않습니다.</p>
-  </div>
 </section>
 <!-- 차량 찾기 구매 사례, 대전 G90 구매 포기 사례, 가격 조정과 수리 협의 사례 4건 -->
 <section class="section section-alt" id="real-cases" aria-labelledby="cases-title">
@@ -3301,48 +3304,8 @@
 </article>
 </div>
 <p style="margin-top: 8px; font-size: 12px; color: var(--slate-500);">가격 조정과 보험 보상 결과는 차량, 판매자, 보험 약관에 따라 다릅니다.</p>
-<!-- 성능점검기록부·성능보험만으로 놓치기 쉬운 4가지 (상단 사진 자연스럽게 블렌딩) -->
-<div class="insurance-gap-box">
-<div class="insurance-gap-banner" id="gapBannerWrap">
-<img alt="차바요 현장 엔진룸 라이트 정밀 점검" loading="lazy" onerror="this.closest('.insurance-gap-banner').style.display='none'" src="gap-bg.jpg"/>
-<div class="insurance-gap-banner-fade"></div>
-<span class="insurance-gap-banner-tag">차바요 현장 · 엔진룸 누유·누수 육안 정밀 점검</span>
-</div>
-<div class="insurance-gap-content">
-<div class="insurance-gap-head">
-<span class="insurance-gap-eyebrow">CHECK BEFORE SIGNING</span>
-<h3 class="insurance-gap-title">“성능점검기록부·성능보험이 있는데 굳이 검수해야 할까요?”</h3>
-<p class="insurance-gap-sub">
-              성능보험은 주요 동력계통 파손 위주로 제한 적용되며, 실제 중고차 구매 후 수리비가 많이 드는 아래 항목들은 보장 제외되거나 기록부에서 누락되는 경우가 많습니다.
-            </p>
-</div>
-<div class="insurance-gap-grid">
-<div class="gap-item">
-<span class="gap-item-tag">주의 01</span>
-<h4>엔진·변속기 누유·누수</h4>
-<p>오일필터 하우징, 로커암 커버, 변속기 주변의 누유와 냉각수 누수는 기록부와 실제 상태가 다를 수 있습니다. 보험 보장 여부도 차량마다 달라 계약 전에 직접 확인해야 합니다.</p>
-</div>
-<div class="gap-item">
-<span class="gap-item-tag">주의 02</span>
-<h4>단순 판금·재도장 흔적</h4>
-<p>성능기록부에 표시되지 않는 단순 도장·퍼티 수리는 도막측정기로 직접 측정해야 정확히 알 수 있습니다.</p>
-</div>
-<div class="gap-item">
-<span class="gap-item-tag">주의 03</span>
-<h4>전장 옵션·소모품 고장</h4>
-<p>에어컨 냉매, 실내 버튼, 타이어, 브레이크 패드, 배터리 등 소모성·편의 부품은 대부분 성능보험 제외 대상입니다.</p>
-</div>
-<div class="gap-item">
-<span class="gap-item-tag">주의 04</span>
-<h4>시동 진동·조향(MDPS)·고장코드</h4>
-<p>서류만으로는 알 수 없는 냉간 시동 진동, 조향 계통(MDPS) 이상, 숨은 고장코드 이력은 현장 실차·스캐너 확인이 필수입니다.</p>
-</div>
-</div>
-</div>
-</div>
 </div>
 </section>
-<!-- 3. 4대 정밀검수 항목 (모바일 가로 슬라이드 · PC 2x2 한눈에 펼침) & 실제 진단양식 샘플 -->
 <!-- 4. 신뢰 배너 + 실제 고객 후기 4건 + 네이버 플레이스 리뷰 배너 -->
 <section class="section" id="social-proof">
 <div class="container">
@@ -3466,6 +3429,107 @@
 </div>
 </div>
 </section>
+<section class="section why-section" id="why-chabayo" aria-labelledby="why-title">
+  <div class="container">
+    <span class="eyebrow-pill">서비스 소개</span>
+    <h2 class="section-title" id="why-title">차바요를 선택하는 이유</h2>
+    <div class="why-grid">
+      <article class="why-card">
+        <span class="why-num">01</span>
+        <h3>차량 선택부터 함께</h3>
+        <p>예산과 원하는 조건을 알려 주세요. 검수비 결제 후 비교해 볼 매물을 보통 3~5대 추려 드립니다.</p>
+      </article>
+      <article class="why-card">
+        <span class="why-num">02</span>
+        <h3>구매자 관점의 검수</h3>
+        <p>판매자의 설명과 실제 차량 상태를 비교하고, 계약 전에 다시 확인할 부분을 짚어 드립니다.</p>
+      </article>
+      <article class="why-card">
+        <span class="why-num">03</span>
+        <h3>정비비와 가격 협의</h3>
+        <p>당장 손볼 부분과 나중에 교체해도 될 소모품을 구분하고, 수리비를 근거로 가격 협의를 돕습니다.</p>
+      </article>
+      <article class="why-card">
+        <span class="why-num">04</span>
+        <h3>검수 후에도 상담</h3>
+        <p>현장 사진과 웹 진단 리포트를 보내 드립니다. 구매 후 문제가 생기면 확인할 내용과 대응 방법을 안내합니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="section" id="before-after" aria-labelledby="service-title">
+  <div class="container">
+    <h2 class="section-title" id="service-title">지금 어떤 단계에 계신가요?</h2>
+    <div class="service-paths">
+      <article id="vehicle-search" class="service-search">
+        <span class="service-step">차량 찾기</span>
+        <h3>아직 살 차를 못 정하셨나요?</h3>
+        <p>희망 예산과 차종, 색상, 옵션이나 등급을 알려 주세요. 차량 찾기 비용은 검수비에 포함됩니다.</p>
+        <ol class="search-steps">
+          <li>희망 조건 상담</li>
+          <li>검수비 안내 및 결제</li>
+          <li>조건에 맞는 매물 선별 <strong>보통 3~5대</strong></li>
+          <li>고객이 검수할 차량 선택</li>
+          <li>현장 검수와 구매 판단 상담</li>
+        </ol>
+        <a class="btn-header-cta" href="#consult-form-section" data-open-selection>차량 찾기 상담 신청</a>
+        <p class="service-cost">지역에 따라 출장비가 별도로 적용됩니다.</p>
+      </article>
+      <article class="service-stage">
+        <span class="service-step">계약 전 검수</span>
+        <h3>마음에 든 차가 있어요</h3>
+        <p>사고·수리 흔적과 누유, 고장코드 등을 확인합니다. 판매자와 협의할 내용과 성능보증보험 적용 여부를 확인할 항목을 알려 드립니다.</p>
+        <a class="btn-header-cta" href="#consult-form-section" data-inspection-stage="before">계약 전 검수 상담</a>
+      </article>
+      <article class="service-stage">
+        <span class="service-step">구매 후 점검</span>
+        <h3>이미 차를 구매했어요</h3>
+        <p>운행 중 신경 쓰이는 증상이나 차량 상태를 점검합니다. 매매업체에서 구입한 차량은 성능보증보험 접수 방법도 안내해 드립니다.</p>
+        <a class="btn-header-cta" href="#consult-form-section" data-inspection-stage="after">구매 후 점검 상담</a>
+      </article>
+    </div>
+    <p class="service-note">성능보증기간은 인도일부터 30일 또는 2,000km 중 먼저 도달할 때까지가 최소 기준이며, 보상 여부는 보험 약관에 따라 다릅니다. 개인 직거래 차량은 해당되지 않습니다.</p>
+  <!-- 성능점검기록부·성능보험만으로 놓치기 쉬운 4가지 (상단 사진 자연스럽게 블렌딩) -->
+<div class="insurance-gap-box">
+<div class="insurance-gap-banner" id="gapBannerWrap">
+<img alt="차바요 현장 엔진룸 라이트 정밀 점검" loading="lazy" onerror="this.closest('.insurance-gap-banner').style.display='none'" src="gap-bg.jpg" decoding="async" width="1440" height="820"/>
+<div class="insurance-gap-banner-fade"></div>
+<span class="insurance-gap-banner-tag">차바요 현장 · 엔진룸 누유·누수 육안 정밀 점검</span>
+</div>
+<div class="insurance-gap-content">
+<div class="insurance-gap-head">
+<span class="insurance-gap-eyebrow">CHECK BEFORE SIGNING</span>
+<h3 class="insurance-gap-title">“성능점검기록부·성능보험이 있는데 굳이 검수해야 할까요?”</h3>
+<p class="insurance-gap-sub">
+              성능보험은 주요 동력계통 파손 위주로 제한 적용되며, 실제 중고차 구매 후 수리비가 많이 드는 아래 항목들은 보장 제외되거나 기록부에서 누락되는 경우가 많습니다.
+            </p>
+</div>
+<div class="insurance-gap-grid">
+<div class="gap-item">
+<span class="gap-item-tag">주의 01</span>
+<h4>엔진·변속기 누유·누수</h4>
+<p>오일필터 하우징, 로커암 커버, 변속기 주변의 누유와 냉각수 누수는 기록부와 실제 상태가 다를 수 있습니다. 보험 보장 여부도 차량마다 달라 계약 전에 직접 확인해야 합니다.</p>
+</div>
+<div class="gap-item">
+<span class="gap-item-tag">주의 02</span>
+<h4>단순 판금·재도장 흔적</h4>
+<p>성능기록부에 표시되지 않는 단순 도장·퍼티 수리는 도막측정기로 직접 측정해야 정확히 알 수 있습니다.</p>
+</div>
+<div class="gap-item">
+<span class="gap-item-tag">주의 03</span>
+<h4>전장 옵션·소모품 고장</h4>
+<p>에어컨 냉매, 실내 버튼, 타이어, 브레이크 패드, 배터리 등 소모성·편의 부품은 대부분 성능보험 제외 대상입니다.</p>
+</div>
+<div class="gap-item">
+<span class="gap-item-tag">주의 04</span>
+<h4>시동 진동·조향(MDPS)·고장코드</h4>
+<p>서류만으로는 알 수 없는 냉간 시동 진동, 조향 계통(MDPS) 이상, 숨은 고장코드 이력은 현장 실차·스캐너 확인이 필수입니다.</p>
+</div>
+</div>
+</div>
+</div>
+  </div>
+</section>
 <!-- 클럽맨 진단 리포트 예시 -->
 <section class="section section-alt" id="sample-report-section" aria-labelledby="sample-report-title">
   <div class="container">
@@ -3537,9 +3601,10 @@
 <p>사고 흔적이나 이상이 많으면 90분 정도까지 확인합니다.</p>
 </article>
 <article class="why-card">
-<span class="why-number">자체 보상 접수</span>
-<h3>14일·500km 이내 접수</h3>
-<p>성능보증보험과 별도로 운영합니다. 검수 후 14일, 주행거리 500km 이내에 접수된 차량에 한해 내부 규정에 따라 보상합니다. 보상 대상과 제외 항목은 예약 전에 안내해 드립니다.</p>
+<span class="why-number">차바요 자체 보상</span>
+<h3>최대 200만 원</h3>
+<p>검수 후 14일 이내, 추가 주행거리 500km 이내에 접수해 주세요. 보상 여부와 금액은 내부 규정에 따라 결정됩니다.</p>
+<a class="compensation-link" href="#compensation-faq">보상 기준 자세히 보기 ↗</a>
 </article>
 </div>
 </div>
@@ -3561,7 +3626,7 @@
 <!-- 01. 외판 도막·사고 및 교환 이력 -->
 <article class="inspect-card">
 <div class="inspect-card-photo">
-<img alt="차바요 현장 도막측정기 외판 정밀 측정" loading="lazy" onerror="this.closest('.inspect-card-photo').style.display='none'" src="inspect-1.jpg"/>
+<img alt="차바요 현장 도막측정기 외판 정밀 측정" loading="lazy" onerror="this.closest('.inspect-card-photo').style.display='none'" src="inspect-1.jpg" decoding="async" width="1440" height="811"/>
 <span class="inspect-card-step">STEP 01</span>
 <span class="inspect-card-caption">차바요 현장 · 도막측정기 외판 정밀 측정</span>
 </div>
@@ -3580,7 +3645,7 @@
 <!-- 02. 엔진룸 누유·소음 및 소모품 -->
 <article class="inspect-card">
 <div class="inspect-card-photo">
-<img alt="차바요 현장 수입·국산차 엔진룸 정밀 진단" loading="lazy" onerror="this.closest('.inspect-card-photo').style.display='none'" src="inspect-2.jpg"/>
+<img alt="차바요 현장 수입·국산차 엔진룸 정밀 진단" loading="lazy" onerror="this.closest('.inspect-card-photo').style.display='none'" src="inspect-2.jpg" decoding="async" width="1440" height="811"/>
 <span class="inspect-card-step">STEP 02</span>
 <span class="inspect-card-caption">차바요 현장 · 수입·국산차 엔진룸 정밀 진단</span>
 </div>
@@ -3599,7 +3664,7 @@
 <!-- 03. OBD2 스캐너 전자계통·고장코드 -->
 <article class="inspect-card">
 <div class="inspect-card-photo">
-<img alt="차바요 현장 전용 스캐너 고장코드·전자계통 스캔" loading="lazy" onerror="this.closest('.inspect-card-photo').style.display='none'" src="inspect-3.jpg"/>
+<img alt="차바요 현장 전용 스캐너 고장코드·전자계통 스캔" loading="lazy" onerror="this.closest('.inspect-card-photo').style.display='none'" src="inspect-3.jpg" decoding="async" width="1440" height="811"/>
 <span class="inspect-card-step">STEP 03</span>
 <span class="inspect-card-caption">차바요 현장 · 전용 스캐너 고장코드·전자계통 스캔</span>
 </div>
@@ -3618,7 +3683,7 @@
 <!-- 04. 실내 옵션 작동 및 하부 상태 -->
 <article class="inspect-card">
 <div class="inspect-card-photo">
-<img alt="차바요 현장 휠·브레이크·하부 정밀 점검" loading="lazy" onerror="this.closest('.inspect-card-photo').style.display='none'" src="inspect-4.jpg"/>
+<img alt="차바요 현장 휠·브레이크·하부 정밀 점검" loading="lazy" onerror="this.closest('.inspect-card-photo').style.display='none'" src="inspect-4.jpg" decoding="async" width="1440" height="811"/>
 <span class="inspect-card-step">STEP 04</span>
 <span class="inspect-card-caption">차바요 현장 · 휠·브레이크·하부 정밀 점검</span>
 </div>
@@ -3823,14 +3888,21 @@
             보통 60분 안팎입니다. 사고 흔적이나 이상이 많으면 90분 정도까지 확인합니다.
           </div>
 </div>
-<div class="faq-item">
-<button class="faq-btn" onclick="toggleFaq(this)" type="button">
-<span>Q. 차바요 자체 보상은 어떻게 되나요?</span>
-<span>▾</span>
-</button>
-<div class="faq-body">
-            검수 후 <strong>14일, 주행거리 500km 이내</strong>에 접수된 차량에 한해 내부 규정에 따라 보상합니다. 최대 보상금액은 <strong>200만 원</strong>입니다. 보상 대상과 제외 항목은 예약 전에 안내해 드립니다.
-          </div>
+<div class="faq-item" id="compensation-faq">
+  <button class="faq-btn" onclick="toggleFaq(this)" type="button">
+    <span>Q. 차바요 자체 보상은 어떻게 되나요?</span><span>▾</span>
+  </button>
+  <div class="faq-body">
+    <dl class="compensation-rules">
+      <dt>접수 기준</dt><dd>검수 후 <strong>14일 이내</strong>이면서 추가 주행거리가 <strong>500km 이내</strong>일 때 접수해 주세요.</dd>
+      <dt>보상 한도</dt><dd>최대 <strong>200만 원</strong>입니다. 보상 여부와 금액은 차바요 내부 규정에 따라 결정됩니다.</dd>
+    </dl>
+    <p>성능보증보험과 별도로 운영합니다. 보상 대상과 제외 항목은 예약 전에 안내해 드립니다.</p>
+    <div class="compensation-contact">
+      <a href="tel:0502-1939-9997">전화 문의 0502-1939-9997</a>
+      <a href="https://open.kakao.com/o/s3y0TQUh" rel="noopener noreferrer" target="_blank">카카오톡 문의 ↗</a>
+    </div>
+  </div>
 </div>
 <div class="faq-item">
 <button class="faq-btn" onclick="toggleFaq(this)" type="button">
@@ -3949,11 +4021,11 @@
             <textarea class="dark-input" id="formSymptoms" name="점검 요청" rows="2" maxlength="600" placeholder="예: 시동을 걸 때 소음이 나요." disabled></textarea>
           </div>
         </div>
-        <div id="consultEstimate" hidden>
+        <div id="consultEstimate" aria-live="polite" hidden>
           <span id="appliedEstimate"></span>
           <button type="button" id="removeEstimate">견적 제외</button>
         </div>
-        <p class="estimate-changed" id="estimateChanged" role="status" hidden>차량 정보와 계산 조건을 다시 확인할 수 있도록 견적을 제외했습니다. 금액 없이도 상담할 수 있습니다. <a href="#quick-estimate-card">비용 다시 확인</a></p>
+        <p class="estimate-changed" id="estimateChanged" role="status" hidden><span id="estimateReason">계산 조건이 바뀌어 견적을 제외했습니다. 금액 없이 상담할 수 있습니다.</span> <a href="#quick-estimate-card">비용 다시 확인</a></p>
         <button class="btn-form-submit" type="submit">검수 상담 내용 복사</button>
       </form>
 
@@ -3962,21 +4034,31 @@
         <p class="selection-guide">검수비를 결제하시면 조건에 맞는 매물을 보통 <strong>3~5대</strong> 추려 드립니다.
           <br/>차량 찾기부터 선택하신 차량의 현장 검차까지 <strong>추가 비용은 없습니다.</strong>
           <small>지역별 출장비는 별도입니다. 고른 매물이 먼저 팔리면 다시 찾아 드리고, 마음에 드는 차가 없으면 최대 3회까지 다시 추천해 드립니다.</small></p>
+        <p class="quick-hint">아직 정하지 못한 조건은 옆의 버튼으로 선택하세요.</p>
         <div class="consult-fields">
-          <div>
+          <div class="selection-budget">
             <label class="dark-form-label" for="selectBudget">희망 예산 <span>필수</span></label>
             <input class="dark-input" id="selectBudget" name="희망 예산" required pattern=".*\S.*" maxlength="100" placeholder="예: 1,500만 원 안팎"/>
           </div>
           <div>
-            <label class="dark-form-label" for="selectCar">선호 차종 <span>필수</span></label>
+            <div class="field-label">
+              <label class="dark-form-label" for="selectCar">선호 차종 <span>필수</span></label>
+              <button type="button" class="quick-answer" data-answer-for="selectCar" data-answer="전문가 추천 희망" aria-controls="selectCar" aria-pressed="false">전문가 추천 희망</button>
+            </div>
             <input class="dark-input" id="selectCar" name="선호 차종" required pattern=".*\S.*" maxlength="100" placeholder="예: 가족용 SUV 또는 쏘렌토"/>
           </div>
           <div>
-            <label class="dark-form-label" for="selectColor">희망 색상 <span>필수</span></label>
+            <div class="field-label">
+              <label class="dark-form-label" for="selectColor">희망 색상 <span>필수</span></label>
+              <button type="button" class="quick-answer" data-answer-for="selectColor" data-answer="색상 무관" aria-controls="selectColor" aria-pressed="false">색상 무관</button>
+            </div>
             <input class="dark-input" id="selectColor" name="희망 색상" required pattern=".*\S.*" maxlength="80" placeholder="예: 흰색이나 회색"/>
           </div>
           <div>
-            <label class="dark-form-label" for="selectFeatures">옵션/등급 <span>필수</span></label>
+            <div class="field-label">
+              <label class="dark-form-label" for="selectFeatures">옵션/등급 <span>필수</span></label>
+              <button type="button" class="quick-answer" data-answer-for="selectFeatures" data-answer="잘 모르겠어요, 상담 희망" aria-controls="selectFeatures" aria-pressed="false">잘 모르겠어요, 상담 희망</button>
+            </div>
             <input class="dark-input" id="selectFeatures" name="옵션/등급" required pattern=".*\S.*" maxlength="250" placeholder="예: 후방카메라 필수, 등급은 상담 희망"/>
           </div>
           <div>
@@ -4259,8 +4341,8 @@
 
     let currentOrigin = 'domestic';
     let currentTrade = '매매상사';
-    let currentTierKey = 'free';
-    let matchedCityName = '부산';
+    let currentTierKey = 'unknown';
+    let matchedCityName = '';
 
     function formatKRW(num) {
       return num.toLocaleString('ko-KR') + '원';
@@ -4292,6 +4374,7 @@
     function highlightSubcard(tierKey) {
       document.querySelectorAll('#inlineTravelBody .tier-subcard').forEach(function (card) {
         card.classList.toggle('active', card.dataset.tier === tierKey);
+        card.setAttribute('aria-pressed', String(card.dataset.tier === tierKey));
       });
     }
 
@@ -4303,39 +4386,45 @@
       updateEstimate();
     }
 
-    // 부산 구 이름은 다른 도시에도 있어, 시·군 이름이 없을 때만 적용
-    const sharedDistricts = ['남구', '동구', '북구', '서구', '중구', '강서'];
-
-    function findRegion(q) {
-      const tierKeys = ['free', '30k', '50k', '60k', 'island'];
-      function search(test) {
-        for (let i = 0; i < tierKeys.length; i++) {
-          const city = travelTiers[tierKeys[i]].cities.find(test);
-          if (city) return { tier: tierKeys[i], city: city };
-        }
-        return null;
+    // 출장비는 읍·면·동의 일부 글자가 아니라 입력한 시·군을 기준으로 찾습니다.
+    const districtOnly = new Set(['남구','동구','북구','서구','중구','강서']);
+    const regionIndex = Object.keys(travelTiers).flatMap(tier =>
+      travelTiers[tier].cities.map(city => ({tier, city}))
+    ).sort((a,b) => b.city.length - a.city.length);
+    const provincePrefix = /^(경기(?:도)?|강원(?:특별자치도|도)?|경상남도|경상북도|전북특별자치도|전라북도|전라남도|충청남도|충청북도|경남|경북|전북|전남|충남|충북)/;
+    function cleanRegion(text) {
+      return String(text).normalize('NFKC').trim().replace(/^\(?\d{5}\)?[\s,]*/, '')
+        .replace(/^대한민국\s*/, '').replace(/[\s,·]+/g, '');
+    }
+    function findRegion(raw) {
+      const full = cleanRegion(raw);
+      if (!full) return null;
+      const prefix = (full.match(provincePrefix) || [''])[0];
+      const q = full.slice(prefix.length);
+      if (!q) return null;
+      function match(tier,city) { return {tier,city}; }
+      if (/^(제주|서귀포)/.test(q)) return match('island', q.startsWith('제주') ? '제주' : '서귀포');
+      if (/^울릉/.test(q)) return match('island','울릉');
+      if (/^(도서|산간)/.test(q)) return match('island',q.slice(0,2));
+      if (/^(?:인천(?:광역시|시)?)?강화/.test(q)) return match('30k','강화');
+      if (/^(?:대구(?:광역시|시)?)?군위/.test(q)) return match('30k','군위');
+      if (q.startsWith('고성')) {
+        if (prefix.startsWith('강원')) return match('60k','강원고성');
+        if (prefix && !/^(경남|경상남도)$/.test(prefix)) return null;
+        return match('50k',prefix ? '경남고성' : '고성');
       }
-
-      // 이름이 겹치거나 광역시에 속한 외곽 지역
-      if (q.indexOf('강원') !== -1 && q.indexOf('고성') !== -1) return { tier: '60k', city: '강원고성' };
-      if (q.indexOf('강화') !== -1) return { tier: '30k', city: '강화' };
-      if (q.indexOf('군위') !== -1) return { tier: '30k', city: '군위' };
-
-      return search(function (c) { return sharedDistricts.indexOf(c) === -1 && q.indexOf(c) !== -1; })
-        || search(function (c) { return q.indexOf(c) !== -1; })
-        || (q.length >= 2 ? search(function (c) {
-          return c !== '강원고성' && c !== '경남고성' && c.indexOf(q) !== -1;
-        }) : null);
+      if (prefix.startsWith('경기') && q.startsWith('광주')) return match('free','경기광주');
+      if (/^(경상|전라|충청|제주특별자치)$/u.test(q) && !prefix) return null;
+      // '남구'처럼 시 이름 없이 권역을 확정할 수 없는 구는 상담으로 안내합니다.
+      // 남양주/양주, 경기/경기광주처럼 겹치는 입력에는 역방향 부분 일치를 쓰지 않습니다.
+      const row = regionIndex.find(r => !districtOnly.has(r.city) && q.startsWith(r.city));
+      return row || null;
     }
 
-    // 검색 입력 시 화면 자동 스크롤 없이 전국 시·군·구 즉시 매칭
     function handleRegionSearch(rawValue) {
-      const q = rawValue.trim().replace(/\s+/g, '');
-      const found = q ? findRegion(q) : { tier: 'free', city: '' };
-
+      const found = findRegion(rawValue);
       currentTierKey = found ? found.tier : 'unknown';
       matchedCityName = found ? found.city : '';
-      if (found && found.city === '고성') matchedCityName = '경남 고성, 강원은 "강원 고성" 입력';
       highlightSubcard(currentTierKey);
       updateEstimate();
     }
@@ -4356,27 +4445,37 @@
         return g.id === gradeId;
       }) || vehiclePrices[currentOrigin][0];
 
-      const tierObj = travelTiers[currentTierKey] || travelTiers.free;
-
-      // 매칭 결과 배지 업데이트
+      const tierObj = travelTiers[currentTierKey] || travelTiers.unknown;
       const badge = document.getElementById('regionMatchBadge');
-      const cityLabel = matchedCityName ? matchedCityName + ' · ' : '';
-      badge.textContent = '📍 적용 권역: ' + tierObj.shortLabel + ' (' + cityLabel + tierObj.feeText + ')';
-
-      // 합계 박스 업데이트
-      document.getElementById('baseFeeDisplay').textContent = formatKRW(gradeObj.price);
-      document.getElementById('travelFeeDisplay').textContent = tierObj.feeText;
-
-      if (tierObj.fee === null) {
-        document.getElementById('totalFeeDisplay').textContent = formatKRW(gradeObj.price) + ' + 별도';
+      const hasInput = !!document.getElementById('regionSearch').value.trim();
+      const pending = currentTierKey === 'unknown';
+      const manual = !pending && !matchedCityName;
+      const city = matchedCityName === '고성' ? '경남 고성' : matchedCityName;
+      const cityLabel = city ? city + ' · ' : '';
+      badge.dataset.state = pending ? 'pending' : 'matched';
+      if (pending) {
+        badge.textContent = hasInput ? '시·군을 확인해 주세요. 미등록 지역의 출장비는 별도 상담입니다.'
+          : '차량이 있는 지역을 입력하면 출장비를 확인할 수 있습니다.';
       } else {
-        document.getElementById('totalFeeDisplay').textContent = formatKRW(gradeObj.price + tierObj.fee);
+        badge.textContent = (manual ? '선택한 권역' : '적용 권역') + ' · ' + cityLabel +
+          (tierObj.fee === null ? '출장비 별도 상담' : tierObj.fee ? '출장비 ' + formatKRW(tierObj.fee) : '출장비 무료');
+        if (matchedCityName === '고성') badge.textContent += ' (강원도는 ‘강원 고성’ 입력)';
       }
-
+      document.getElementById('baseFeeDisplay').textContent = formatKRW(gradeObj.price);
+      document.getElementById('travelFeeDisplay').textContent = pending && !hasInput ? '지역 입력 전' : tierObj.feeText;
+      const total = document.getElementById('totalFeeDisplay');
+      total.dataset.separate = String(tierObj.fee === null);
+      total.textContent = tierObj.fee === null ?
+        formatKRW(gradeObj.price) + (pending && !hasInput ? ' + 출장비' : ' + 별도') :
+        formatKRW(gradeObj.price + tierObj.fee);
       const originName = currentOrigin === 'domestic' ? '국산차' : '수입차';
-      const regionSuffix = matchedCityName ? tierObj.shortLabel + '(' + matchedCityName + ')' : tierObj.shortLabel;
+      const regionLabel = pending ? (hasInput ? '지역 확인 필요' : '지역 미입력') :
+        (manual ? tierObj.shortLabel + ' 예시' : city + (tierObj.fee === null ? ' · 출장비 별도 상담' : ' 기준'));
       document.getElementById('estimateNoteDisplay').textContent =
-        '• ' + originName + '(' + gradeObj.name + ') · ' + currentTrade + ' · ' + regionSuffix + ' 기준';
+        originName + '(' + gradeObj.name + ') · ' + currentTrade + ' · ' + regionLabel;
+      for (const btn of document.querySelectorAll('.estimate-card .toggle-btn')) {
+        btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
+      }
     }
 
     /* ==========================================================================
@@ -4460,24 +4559,63 @@
       appliedQuote = null;
       quoteBox.hidden = true;
       quoteText.textContent = '';
+      if (changed === true) document.getElementById('estimateReason').textContent =
+        '계산 조건이 바뀌어 견적을 제외했습니다. 금액 없이 상담할 수 있습니다.';
       quoteNotice.hidden = changed !== true;
       clearConsultSummary();
     }
 
-    // 차종 예시는 불일치 확인에만 사용합니다. 텍스트로 요금을 임의 산정하지 않습니다.
+    // 차명은 선택한 요금 등급과의 일치 여부만 검증합니다. 금액은 항상 vehiclePrices에서 가져옵니다.
+    // 표시용 문구(예: 3/4시리즈)를 차명 사전으로 재사용하지 않습니다.
+    const gradePatterns = [
+      ['d_compact', /^(?:모닝|레이(?!저|더)|캐스퍼)/],
+      ['d_small', /^(?:코나|베뉴|엑센트|액센트)/],
+      ['d_mid', /^(?:아반[떼테]|[쏘소]나타|투싼|스포티지|K[35](?!\d))/],
+      ['d_semi_large', /^(?:그랜[저져]|K8(?!\d)|[싼산]타페|[쏘소]렌토)/],
+      ['d_large', /^(?:제네시스|GENESIS|K9(?!\d)|[팰펠]리세이드|카니발|G(?:70|80|90)(?!\d)|GV(?:70|80)(?!\d))/],
+      ['i_compact', /^(?:스마트(?:포투|포포|FORTWO|FORFOUR|$)|피아트500|FIAT500)/],
+      ['i_small', /^(?:미니(?!밴)|MINI(?!VAN)|A클래스|ACLASS|A3(?!\d)|[12](?:시리즈|SERIES))/],
+      ['i_mid', /^(?:C클래스|CCLASS|[34](?:시리즈|SERIES)|A4(?!\d)|GLC|X3(?!\d))/],
+      ['i_semi_large', /^(?:E클래스|ECLASS|5(?:시리즈|SERIES)|A6(?!\d)|GLE|X5(?!\d)|(?:모델|MODEL)[3Y])/],
+      ['i_large', /^(?:S클래스|SCLASS|7(?:시리즈|SERIES)|A8(?!\d)|GLS|X7(?!\d)|(?:모델|MODEL)[SX])/],
+      ['i_sports', /^(?:포르쉐|PORSCHE|AMGGT|머스탱|MUSTANG|G바겐|지바겐|GCLASS|G클래스|M[23458](?!\d))/],
+      ['i_super', /^(?:페라리|람보르기니|맥라렌|벤틀리|FERRARI|LAMBORGHINI|MCLAREN|BENTLEY)/]
+    ];
+    const bmwSeriesGrades = {1:'i_small',2:'i_small',3:'i_mid',4:'i_mid',5:'i_semi_large',7:'i_large'};
     function modelGrades(description) {
-      const name = description.toUpperCase().replace(/[\s-]/g, '');
-      const matches = [];
-      Object.values(vehiclePrices).flat().forEach(function (grade) {
-        const examples = grade.label.split('(')[1].split(' 등')[0].split('·');
-        if (grade.id === 'd_large') examples.push('G90', 'G80', 'G70', 'GV80', 'GV70');
-        examples.forEach(function (example) {
-          const model = example.toUpperCase().replace(/[\s-]/g, '');
-          if (model.length >= 2 && name.includes(model)) matches.push({grade:grade.id, size:model.length});
-        });
-      });
-      const best = Math.max(0, ...matches.map(function (hit) { return hit.size; }));
-      return matches.filter(function (hit) { return hit.size === best; }).map(function (hit) { return hit.grade; });
+      const input = description.normalize('NFKC').toUpperCase().trim();
+      if (!input || /[\/,，+&·]|또는|아니면/.test(input)) return [];
+      const domestic = /^(?:현대(?:자동차)?|기아(?:자동차)?|HYUNDAI|KIA)/;
+      const foreign = /^(?:BMW|비엠더블유|메르세데스벤츠|벤츠|MERCEDESBENZ|AUDI|아우디|테슬라|TESLA|포드|FORD)/;
+      const car = input
+        .replace(/(?:19|20)\d{2}(?:년식|년형|년|식)?$/,'')
+        .replace(/(\d)[\s()]+(?=\d)/g,'$1#')
+        .replace(/[\s_.\-()]/g,'')
+        .replace(/^(?:(?:19|20)\d{2}|\d{2}(?=년|식))(?:년식|년형|년|식)?/,'')
+        .replace(/^(?:뉴|더뉴|올뉴|디올뉴)(?=현대|기아|BMW|제네시스)/,'');
+      if (/(?:화물|이외|그외|미정|모름|상담희망)/.test(car)) return [];
+      const brand = (car.match(foreign) || car.match(domestic) || [''])[0];
+      const model = car.slice(brand.length).replace(/^(?:더뉴|올뉴|디올뉴|뉴|THEALLNEW|THENEW|ALLNEW|NEW)/,'');
+      const hits = new Set();
+      for (const [id,pattern] of gradePatterns) if (pattern.test(model)) hits.add(id);
+      // 530i·520d와 같이 쓰는 BMW 세부 모델명은 시리즈와 함께 확인합니다.
+      const bmw = /^(?:BMW|비엠더블유)$/.test(brand);
+      const code = model.match(/^([123457])\d{2}(?:I|D|E|LI|LD|LE)(?![0-9])/);
+      if (code && (bmw || !brand)) hits.add(bmwSeriesGrades[code[1]]);
+      if (bmw && /^[123457]\d{2}$/.test(model)) hits.add(bmwSeriesGrades[model[0]]);
+      if (/^(?:벤츠|메르세데스벤츠|MERCEDESBENZ)$/.test(brand) && /^[ACES]\d{3}(?!\d)/.test(model)) {
+        hits.add(({A:'i_small',C:'i_mid',E:'i_semi_large',S:'i_large'})[model[0]]);
+      }
+      const grades = Array.from(hits);
+      if (grades.length !== 1) return [];
+      const id = grades[0];
+      if ((domestic.test(brand) && id.startsWith('i_')) || (foreign.test(brand) && id.startsWith('d_'))) return [];
+      // 한 요청에 차량이 여럿 적힌 경우 하나의 금액을 붙이지 않습니다.
+      if (/(?:\s|,)(?:및|혹은|VS)\s|→/.test(input)) return [];
+      const rest = model.slice(1);
+      if (/(?:BMW|아반떼|그랜저|카니발|모닝|포르쉐|X[357](?!\d)|K[35789](?!\d)|[1357]시리즈)/.test(rest)
+          && !/^\d시리즈\d{3}[DIE]/.test(model)) return [];
+      return grades;
     }
 
     function currentQuoteKey() {
@@ -4485,26 +4623,56 @@
         document.getElementById('regionSearch').value.trim(), matchedCityName].join('|');
     }
 
+    function rejectQuote(reason) {
+      discardEstimate(true);
+      document.getElementById('estimateReason').textContent = reason + ' 금액 없이 상담할 수 있습니다.';
+      return false;
+    }
+
     function validateQuote(commit) {
       const q = appliedQuote;
-      if (!q) return;
+      if (!q) return false;
       const car = carField.value.trim();
       const listing = listingField.value.trim();
       const place = locationField.value.trim();
-      const found = findRegion(place.replace(/\s+/g, ''));
+      if (inspectionStage.value !== 'before' || q.key !== currentQuoteKey() ||
+          (q.car && q.car !== car) || (q.listing && q.listing !== listing)) {
+        return rejectQuote('차량이나 계산 조건이 바뀌어 견적을 제외했습니다.');
+      }
+      const found = findRegion(place);
+      // 입력한 지역에 상세 주소를 덧붙여도 권역이 달라지면 기존 금액을 쓰지 않습니다.
+      if ((q.region && !cleanRegion(place).startsWith(cleanRegion(q.region))) ||
+          (place && q.region && (!found || found.tier !== q.tier))) {
+        return rejectQuote('방문 지역이 바뀌어 출장비를 다시 확인해야 합니다.');
+      }
       const grades = modelGrades(car);
-      if (q.key !== currentQuoteKey() || (q.car && car !== q.car) ||
-          (q.listing && listing !== q.listing) || !place.startsWith(q.region) ||
-          (found && found.tier !== q.tier) || (grades.length && !grades.includes(q.grade)) ||
-          (commit && !q.car && car && !grades.includes(q.grade))) {
-        discardEstimate(true);
-        return;
+      if (commit && car && !grades.length) {
+        return rejectQuote('입력한 차종의 요금 등급을 확인하기 어려워 견적을 제외했습니다.');
       }
-      // 견적을 먼저 적용한 경우 처음 완성된 차종과 매물 주소를 기준으로 고정합니다.
-      if (commit) {
-        if (car) q.car = car;
-        if (listing) q.listing = listing;
+      if (grades.length && !grades.includes(q.grade)) {
+        return rejectQuote('입력한 차종과 선택한 등급이 달라 견적을 제외했습니다.');
       }
+      if (commit && place && (!found || (q.tier !== 'unknown' && found.tier !== q.tier))) {
+        return rejectQuote('방문 지역과 출장비를 다시 확인해 주세요.');
+      }
+      // 모델과 지역이 모두 확인되기 전에는 금액을 복사하지 않습니다.
+      if (commit && car) q.car = car;
+      if (commit && listing) q.listing = listing;
+      if (!car || !grades.length || !place || !found || (q.tier !== 'unknown' && found.tier !== q.tier)) {
+        quoteText.textContent = '선택한 등급  ' + q.label + '\n차종과 차량 위치를 입력하면 예상 비용을 확인합니다.';
+        return false;
+      }
+      if (commit && !q.region) q.region = place;
+      if (commit) q.tier = found.tier;
+      const grade = vehiclePrices[currentOrigin].find(item => item.id === q.grade);
+      const tier = travelTiers[found.tier];
+      if (!grade || !tier) return rejectQuote('선택한 요금 등급을 다시 확인해 주세요.');
+      const total = tier.fee === null
+        ? formatKRW(grade.price) + ' + 출장비 별도 상담'
+        : formatKRW(grade.price + tier.fee);
+      quoteText.textContent = '계산 기준: ' + q.label + ' · ' + (q.region || place)
+        + '\n거래 유형: ' + currentTrade + '\n예상 검수 비용: ' + total;
+      return true;
     }
 
     [carField, listingField, locationField].forEach(function (input) {
@@ -4702,25 +4870,51 @@
     });
 
     /* 계산기 버튼으로 넘겨받은 조건만 견적에 넣습니다. 기본 표시 금액은 일반 문의에 넣지 않습니다. */
-    function applyEstimateToForm() {
-      const grade = vehiclePrices[currentOrigin].find(function (item) {
-        return item.id === document.getElementById('gradeSelect').value;
+    // 입력칸과 빠른 선택은 같은 값을 공유합니다. 선택을 취소하면 이전에 작성한 내용이 돌아옵니다.
+    selectionForm.querySelectorAll('[data-answer-for]').forEach(function (button) {
+      const input = document.getElementById(button.dataset.answerFor);
+      const answer = button.dataset.answer;
+      let prior = '';
+      function paint() {
+        const set = input.value === answer;
+        button.setAttribute('aria-pressed', String(set));
+        if (!set) prior = input.value;
+      }
+      button.addEventListener('click', function () {
+        if (input.value === answer) input.value = prior;
+        else { prior = input.value; input.value = answer; }
+        input.dispatchEvent(new Event('input', { bubbles:true }));
       });
+      input.addEventListener('input', paint);
+      paint();
+    });
+    function showCompensation() {
+      const item = document.getElementById('compensation-faq');
+      const btn = item.querySelector('.faq-btn');
+      if (!item.classList.contains('open')) toggleFaq(btn);
+      btn.focus({preventScroll:true});
+    }
+    document.querySelector('.compensation-link').addEventListener('click', showCompensation);
+    window.addEventListener('hashchange', function () {
+      if (location.hash === '#compensation-faq') showCompensation();
+    });
+    if (location.hash === '#compensation-faq') showCompensation();
+
+    function applyEstimateToForm() {
+      const grade = vehiclePrices[currentOrigin].find(item => item.id === document.getElementById('gradeSelect').value);
       const origin = currentOrigin === 'domestic' ? '국산차' : '수입차';
-      const tier = travelTiers[currentTierKey];
-      const region = document.getElementById('regionSearch').value.trim() || matchedCityName;
-      const total = tier.fee === null
-        ? formatKRW(grade.price) + ' + 출장비 별도 상담'
-        : formatKRW(grade.price + tier.fee);
+      const region = document.getElementById('regionSearch').value.trim();
       chooseInspection('before');
-      document.getElementById('formLocation').value = region;
-      appliedQuote = { key: currentQuoteKey(), grade: grade.id, region: region, tier: currentTierKey,
-        car: carField.value.trim(), listing: listingField.value.trim() };
-      quoteText.textContent = '계산 기준: ' + origin + ' ' + grade.name + ' · ' + (region || tier.shortLabel)
-        + '\n거래 유형: ' + currentTrade + '\n예상 검수 비용: ' + total;
-      quoteBox.hidden = false;
-      validateQuote(false);
-      consultSection.scrollIntoView({ block: 'start' });
+      if (region) locationField.value = region;
+      if (grade && (!region || findRegion(region))) {
+        appliedQuote = {key:currentQuoteKey(), grade:grade.id, label:origin + ' ' + grade.name,
+          tier:currentTierKey, region, car:carField.value.trim(), listing:listingField.value.trim()};
+        quoteBox.hidden = false;
+        validateQuote(true);
+      } else {
+        rejectQuote('방문할 시·군을 확인하기 어려워 견적을 제외했습니다.');
+      }
+      consultSection.scrollIntoView({block:'start'});
     }
 
     async function tryCopy(text) {
@@ -4754,13 +4948,13 @@
       const form = event.currentTarget;
       if (form.hidden) return;
       const inspection = form === inspectionForm;
-      if (inspection) validateQuote(true);
+      const verified = inspection && inspectionStage.value === 'before' && validateQuote(true);
       const type = inspection ? inspectionStage.selectedOptions[0].textContent : '차량 선택';
       const lines = ['[차바요 ' + type + ' 상담]'];
       for (const [label, value] of new FormData(form)) {
         if (value.trim()) lines.push(label + ': ' + value.trim());
       }
-      if (inspection && !quoteBox.hidden && inspectionStage.value === 'before') {
+      if (verified && !quoteBox.hidden) {
         lines.push(quoteText.textContent + ' (할인 전)');
       }
       const message = lines.join('\n');
@@ -4797,7 +4991,7 @@
 
     /* 초기 렌더링 */
     renderGrades();
-    updateEstimate();
+    handleRegionSearch(document.getElementById('regionSearch').value);
   </script>
 </body>
 </html>
