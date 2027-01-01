@@ -2178,10 +2178,6 @@
       line-height: 1.6;
     }
 
-    .dark-form-group {
-      margin-bottom: 15px;
-    }
-
     .dark-form-label {
       display: block;
       font-size: 13px;
@@ -2210,13 +2206,6 @@
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
     }
 
-    .form-actions-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
     .btn-form-submit {
       width: 100%;
       padding: 15px 20px;
@@ -2234,16 +2223,11 @@
     }
 
     .consult-summary-box {
-      display: none;
       margin-top: 20px;
       background: var(--navy-800);
       border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 16px;
       padding: 18px;
-    }
-
-    .consult-summary-box.show {
-      display: block;
     }
 
     .consult-summary-title {
@@ -2262,6 +2246,139 @@
       line-height: 1.6;
       white-space: pre-wrap;
       margin-bottom: 12px;
+    }
+
+    /* 상담 유형 선택. 모달과 계산기의 기존 입력 스타일에는 영향을 주지 않습니다. */
+    #consult-form-section { scroll-margin-top: 18px; }
+    .consult-card-dark [hidden] { display: none !important; }
+    .consult-card-dark :is(button, a, pre):focus-visible {
+      outline: 3px solid #7dd3fc;
+      outline-offset: 3px;
+    }
+    .consult-options, .consult-fields {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+    .consult-option { position: relative; display: flex; cursor: pointer; }
+    .consult-option input {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .consult-choice {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 17px 33px 17px 15px;
+      border-radius: 15px;
+      border: 1px solid #445573;
+      background: #152441;
+      transition: border-color .15s, background .15s;
+    }
+    .consult-choice svg { color: #81d5ff; flex-shrink: 0; }
+    .consult-choice strong { display: block; font-size: 16px; letter-spacing: -.035em; }
+    .consult-choice small { display: block; font-size: 13px; color: #c1d0e7; margin-top: 3px; }
+    .consult-choice::after {
+      content: "";
+      position: absolute;
+      right: 14px;
+      width: 15px;
+      height: 15px;
+      border: 1.5px solid #8da4c8;
+      border-radius: 50%;
+    }
+    .consult-option:hover .consult-choice { border-color: #83cdfc; }
+    .consult-option input:focus-visible + .consult-choice { outline: 3px solid #7dd3fc; outline-offset: 3px; }
+    .consult-option input:checked + .consult-choice {
+      background: #eff8ff;
+      color: var(--navy-900);
+      border-color: #7dd3fc;
+    }
+    .consult-option input:checked + .consult-choice svg { color: var(--brand-blue); }
+    .consult-option input:checked + .consult-choice small { color: #334d73; }
+    .consult-option input:checked + .consult-choice::after {
+      background: var(--brand-blue);
+      box-shadow: inset 0 0 0 3px #eff8ff;
+      border-color: var(--brand-blue);
+    }
+    .consult-panel { margin-top: 24px; }
+    .consult-panel h3 { margin-bottom: 14px; font-size: 18px; }
+    .selection-guide {
+      margin: -5px 0 18px;
+      color: #d0dcec;
+      font-size: 14px;
+      line-height: 1.68;
+    }
+    .selection-guide strong { color: #82dcff; }
+    .consult-fields { gap: 15px; }
+    .consult-wide { grid-column: 1 / -1; }
+    .consult-fields .dark-form-label span { font-size: 11px; margin-left: 3px; }
+    .consult-fields textarea { resize: vertical; display: block; line-height: 1.5; }
+    .consult-fields :is(input, select, textarea) { scroll-margin: 100px 0 115px; min-height: 46px; }
+    .consult-fields :is(input, textarea)::placeholder { color: #697484; }
+    .consult-panel .btn-form-submit { margin-top: 20px; scroll-margin-bottom: 110px; }
+    #consultEstimate, .consult-phone {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      color: #ccdaec;
+      font-size: 13px;
+      margin-top: 20px;
+    }
+    #appliedEstimate { color: #a8e3ff; white-space: pre-line; overflow-wrap: anywhere; }
+    .consult-phone { border-top: 1px solid #31415d; padding-top: 14px; }
+    .consult-phone strong { color: white; margin-left: 4px; }
+    .consult-phone button, #removeEstimate {
+      background: transparent;
+      border: 1px solid #546580;
+      padding: 7px 11px;
+      border-radius: 9px;
+      color: #e7f1ff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .consult-followup { text-align: center; }
+    #consultHelp, .consult-direct { font-size: 13px; color: #c0cfe5; }
+    #consultHelp { margin-top: 12px; }
+    .consult-direct { display: inline-block; margin-top: 14px; color: #95dcff; text-decoration: underline; text-underline-offset: 4px; }
+    .consult-summary-box { text-align: left; scroll-margin: 90px 0 110px; }
+    .consult-summary-pre {
+      font-family: inherit;
+      overflow-wrap: anywhere;
+      user-select: text;
+      -webkit-user-select: text;
+      max-height: 36vh;
+      overflow: auto;
+    }
+    @media(min-width: 640px) {
+      .consult-options, .consult-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .consult-choice { padding: 20px; flex-direction: column; align-items: flex-start; gap: 10px; }
+      .consult-choice::after { top: 19px; right: 18px; }
+      .consult-choice strong { font-size: 17px; }
+    }
+    @media(max-width: 639px) {
+      .consult-card-dark { padding: 25px 18px 20px; }
+      .consult-card-dark h2 { font-size: 22px; }
+      .consult-card-dark > p { margin-bottom: 16px; }
+      .consult-fields :is(input, select, textarea) { font-size: 16px; padding: 12px; }
+      .consult-fields :is(input, textarea)::placeholder { font-size: 13.5px; }
+      .consult-summary-box { padding: 12px; }
+      .consult-summary-pre { padding: 10px; }
+      .consult-phone button { min-height: 40px; }
+    }
+    @media(max-width: 374px) {
+      .consult-choice { gap: 9px; padding-left: 12px; }
+      .consult-choice strong { font-size: 15px; }
+      .consult-choice small { font-size: 12px; }
+      .consult-phone { font-size: 12px; }
     }
 
     /* ==========================================================================
@@ -2708,13 +2825,13 @@
 <span class="why-number">계약 전 검수</span>
 <h3>사기 전에 확인하세요</h3>
 <p style="flex: 1;">누유, 사고 흔적, 고장코드를 확인하고 가격 협의를 돕습니다.<br/>성능보증보험 접수 대상으로 보이는 항목도 함께 짚어 드립니다.</p>
-<a class="btn-header-cta" href="#consult-form-section" style="margin-top: 16px;">계약 전 검수 상담</a>
+<a class="btn-header-cta" href="#consult-form-section" data-inspection-stage="before" style="margin-top: 16px;">계약 전 검수 상담</a>
 </article>
 <article class="why-card" style="display: flex; flex-direction: column; align-items: flex-start;">
 <span class="why-number">계약 후 점검</span>
 <h3>30일·2,000km 지나기 전에 확인하세요</h3>
 <p style="flex: 1;">매매업체에서 산 차라면 성능점검 보증 기간 안에 차량 상태를 확인하세요.<br/>보험 대상으로 보이는 부분은 접수 방법을 안내합니다.</p>
-<a class="btn-header-cta" href="#consult-form-section" style="margin-top: 16px;">계약 후 점검 상담</a>
+<a class="btn-header-cta" href="#consult-form-section" data-inspection-stage="after" style="margin-top: 16px;">계약 후 점검 상담</a>
 </article>
 </div>
 <p style="margin-top: 12px; font-size: 12px; color: var(--slate-500);">성능보증기간은 인도일부터 30일 또는 2,000km 중 먼저 도달할 때까지가 최소 기준이며, 보상 여부는 보험 약관에 따라 다릅니다. 개인 직거래 차량은 해당되지 않습니다.</p>
@@ -3390,49 +3507,125 @@
 </div>
 </div>
 </section>
-<!-- 8. 다크 네이비 상담 신청 폼 -->
-<section class="section section-alt" id="consult-form-section">
-<div class="container">
-<div class="consult-card-dark">
-<span class="consult-pill">무료 상담 · 출장 일정 문의</span>
-<h2>차바요 정밀검수 상담 신청</h2>
-<p>
-          내용을 입력해 제출하시면 문의 양식이 자동으로 복사되어 카카오톡 오픈채팅에 바로 붙여넣어 상담하실 수 있습니다.
-        </p>
-<form id="consultForm" onsubmit="submitConsultForm(event)">
-<div class="dark-form-group">
-<label class="dark-form-label" for="formCar">차종·연식 <span>*</span></label>
-<input class="dark-input" id="formCar" placeholder="예: 쏘렌토 하이브리드 2022년식 (국산차 준대형)" required="" type="text"/>
-</div>
-<div class="dark-form-group">
-<label class="dark-form-label" for="formLocation">차량 위치(지역) <span>*</span></label>
-<input class="dark-input" id="formLocation" placeholder="예: 부산 사상구 / 창원 성산구" required="" type="text"/>
-</div>
-<div class="dark-form-group">
-<label class="dark-form-label" for="formDate">희망 방문 일시 <span>*</span></label>
-<input class="dark-input" id="formDate" placeholder="예: 이번 주 토요일 오후 2시" required="" type="text"/>
-</div>
-<!-- 차량 매물 URL 입력란 (선택사항) -->
-<div class="dark-form-group">
-<label class="dark-form-label" for="formCarUrl">차량 URL <small style="color: var(--slate-400); font-weight: 500;">(선택)</small></label>
-<input class="dark-input" id="formCarUrl" inputmode="url" placeholder="예: 엔카·KB차차차·당근 등 매물 링크 붙여넣기" type="text"/>
-</div>
-<div class="form-actions-stack">
-<button class="btn-form-submit" type="submit">문의 내용 정리 및 자동 복사</button>
-<a class="btn-kakao" href="https://open.kakao.com/o/s3y0TQUh" rel="noopener noreferrer" target="_blank">
-<span>💬 카카오톡 오픈채팅 바로가기</span>
-</a>
-</div>
-</form>
-<div class="consult-summary-box" id="consultSummaryBox">
-<div class="consult-summary-title" id="copyStatusTitle">✓ 상담 신청 내용이 자동 복사되었습니다! 아래 카카오톡 버튼을 눌러 붙여넣기 하세요.</div>
-<pre class="consult-summary-pre" id="consultSummaryPre"></pre>
-<a class="btn-kakao" href="https://open.kakao.com/o/s3y0TQUh" rel="noopener noreferrer" target="_blank">
-<span>💬 카카오톡 오픈채팅방 열기</span>
-</a>
-</div>
-</div>
-</div>
+<!-- 8. 상황별 상담 선택 -->
+<section class="section section-alt" id="consult-form-section" aria-labelledby="consultTitle">
+  <div class="container">
+    <div class="consult-card-dark">
+      <span class="consult-pill">차바요 전문가 상담</span>
+      <h2 id="consultTitle">어떤 도움이 필요하세요?</h2>
+      <p>상황에 맞는 상담을 선택해 주세요.</p>
+
+      <div class="consult-options" role="radiogroup" aria-labelledby="consultTitle">
+        <label class="consult-option">
+          <input type="radio" name="consultType" value="inspection" id="pickInspection" aria-controls="consultForm" autocomplete="off"/>
+          <span class="consult-choice">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 11l2-5a2 2 0 0 1 2-1.5h10A2 2 0 0 1 19 6l2 5m-18 0h18m-18 0a2 2 0 0 0-1 2v5h20v-5a2 2 0 0 0-1-2M4 18v2m16-2v2M5 14.5h2m10 0h2"/>
+            </svg>
+            <span><strong>검수할 차를 정했어요</strong><small>구매 전 검수 또는 구매 후 점검</small></span>
+          </span>
+        </label>
+        <label class="consult-option">
+          <input type="radio" name="consultType" value="selection" id="pickSelection" aria-controls="selectionForm" autocomplete="off"/>
+          <span class="consult-choice">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5M7.5 10.5l2 2 4-4"/>
+            </svg>
+            <span><strong>차 선택부터 도와주세요</strong><small>예산과 조건에 맞는 매물 찾기</small></span>
+          </span>
+        </label>
+      </div>
+
+      <form id="consultForm" class="consult-panel" aria-labelledby="inspectionTitle" hidden>
+        <h3 id="inspectionTitle">차량 검수 상담</h3>
+        <div class="consult-fields">
+          <div>
+            <label class="dark-form-label" for="inspectionStage">상담 항목</label>
+            <select class="dark-select" id="inspectionStage">
+              <option value="before">구매 전 검수</option>
+              <option value="after">구매 후 점검</option>
+            </select>
+          </div>
+          <div>
+            <label class="dark-form-label" for="formCar">차종·연식 <span>필수</span></label>
+            <input class="dark-input" id="formCar" name="차종·연식" placeholder="예: 쏘렌토 2022년식" required pattern=".*\S.*" maxlength="100"/>
+          </div>
+          <div>
+            <label class="dark-form-label" for="formLocation">차량 위치 <span>필수</span></label>
+            <input class="dark-input" id="formLocation" name="차량 위치" placeholder="예: 부산 사상구" required pattern=".*\S.*" maxlength="120"/>
+          </div>
+          <div>
+            <label class="dark-form-label" for="formDate">희망 방문 일시 <span>필수</span></label>
+            <input class="dark-input" id="formDate" name="희망 방문 일시" placeholder="예: 토요일 오후 또는 협의" required pattern=".*\S.*" maxlength="100"/>
+          </div>
+          <div class="consult-wide" id="listingField">
+            <label class="dark-form-label" for="formCarUrl">매물 링크 (선택)</label>
+            <input class="dark-input" id="formCarUrl" name="매물 링크" inputmode="url" placeholder="엔카, KB차차차 등 매물 주소" maxlength="2048"/>
+          </div>
+          <div class="consult-wide" id="symptomField" hidden>
+            <label class="dark-form-label" for="formSymptoms">점검을 원하는 부분 (선택)</label>
+            <textarea class="dark-input" id="formSymptoms" name="점검 요청" rows="2" maxlength="600" placeholder="예: 시동을 걸 때 소음이 나요." disabled></textarea>
+          </div>
+        </div>
+        <div id="consultEstimate" hidden>
+          <span id="appliedEstimate"></span>
+          <button type="button" id="removeEstimate">견적 제외</button>
+        </div>
+        <button class="btn-form-submit" type="submit">검수 상담 내용 복사</button>
+      </form>
+
+      <form id="selectionForm" class="consult-panel" aria-labelledby="selectionTitle" hidden>
+        <h3 id="selectionTitle">차량 선택 상담</h3>
+        <p class="selection-guide">예산과 원하는 조건에 맞는 매물을 보통 <strong>3~5대</strong> 추려 드립니다.
+          <br/>매물 선별 상담은 무료입니다. 선택한 차량의 현장 검수는 별도 요금이 적용됩니다.</p>
+        <div class="consult-fields">
+          <div>
+            <label class="dark-form-label" for="selectBudget">희망 예산 <span>필수</span></label>
+            <input class="dark-input" id="selectBudget" name="희망 예산" required pattern=".*\S.*" maxlength="100" placeholder="예: 1,500만 원 안팎 또는 미정"/>
+          </div>
+          <div>
+            <label class="dark-form-label" for="selectUse">주요 용도 (선택)</label>
+            <input class="dark-input" id="selectUse" name="주요 용도" maxlength="120" placeholder="예: 첫차, 출퇴근, 가족 여행"/>
+          </div>
+          <div>
+            <label class="dark-form-label" for="selectCar">선호 차종 (선택)</label>
+            <input class="dark-input" id="selectCar" name="선호 차종" maxlength="100" placeholder="예: SUV 또는 아직 몰라요"/>
+          </div>
+          <div>
+            <label class="dark-form-label" for="selectColor">희망 색상 (선택)</label>
+            <input class="dark-input" id="selectColor" name="희망 색상" maxlength="80" placeholder="예: 흰색이나 회색"/>
+          </div>
+          <div>
+            <label class="dark-form-label" for="selectFeatures">필요한 옵션 (선택)</label>
+            <input class="dark-input" id="selectFeatures" name="필요한 옵션" maxlength="250" placeholder="예: 후방카메라, 통풍시트"/>
+          </div>
+          <div>
+            <label class="dark-form-label" for="selectRegion">희망 지역 (선택)</label>
+            <input class="dark-input" id="selectRegion" name="희망 지역" maxlength="100" placeholder="예: 부산 근처 또는 전국"/>
+          </div>
+          <div class="consult-wide">
+            <label class="dark-form-label" for="selectNote">추가 요청 (선택)</label>
+            <textarea class="dark-input" id="selectNote" name="추가 요청" maxlength="600" rows="2" placeholder="예: 좁은 주차장에 세우기 편한 차를 찾고 있어요."></textarea>
+          </div>
+        </div>
+        <button class="btn-form-submit" type="submit">차량 선택 상담 내용 복사</button>
+      </form>
+
+      <div class="consult-followup" hidden>
+        <p id="consultHelp">내용을 복사한 뒤 카카오톡에 붙여넣고 전송하면 상담이 접수됩니다.</p>
+        <div class="consult-summary-box" id="consultSummaryBox" hidden>
+          <div class="consult-summary-title" id="copyStatusTitle" role="status"></div>
+          <pre class="consult-summary-pre" id="consultSummaryPre" tabindex="0" aria-label="복사할 상담 내용"></pre>
+          <a class="btn-kakao" href="https://open.kakao.com/o/s3y0TQUh" rel="noopener noreferrer" target="_blank">카카오톡 열기 ↗</a>
+        </div>
+        <a class="consult-direct" href="https://open.kakao.com/o/s3y0TQUh" rel="noopener noreferrer" target="_blank">양식 없이 카카오톡으로 바로 문의하기 ↗</a>
+      </div>
+      <div class="consult-phone">
+        <a href="tel:0502-1939-9997">전화 상담 <strong>0502-1939-9997</strong></a>
+        <button type="button" id="copyConsultPhone" aria-live="polite">번호 복사</button>
+      </div>
+    </div>
+  </div>
 </section>
 <!-- 9. 푸터 (사업자 정보 전체) -->
 <footer class="site-footer">
@@ -3725,50 +3918,6 @@
         '• ' + originName + '(' + gradeObj.name + ') · ' + currentTrade + ' · ' + regionSuffix + ' 기준';
     }
 
-    function applyEstimateToForm() {
-      try {
-        const gradeSelectEl = document.getElementById('gradeSelect');
-        const gradeId = gradeSelectEl ? gradeSelectEl.value : '';
-        const gradeObj = vehiclePrices[currentOrigin].find(function (g) {
-          return g.id === gradeId;
-        }) || vehiclePrices[currentOrigin][0];
-        const tierObj = travelTiers[currentTierKey] || travelTiers.free;
-        const originName = currentOrigin === 'domestic' ? '국산차' : '수입차';
-        const regionSearchEl = document.getElementById('regionSearch');
-        const typedRegion = regionSearchEl ? regionSearchEl.value.trim() : '';
-
-        // 폼에 존재하는 필드만 안전하게 값 반영
-        const formTradeEl = document.getElementById('formTrade');
-        if (formTradeEl) {
-          formTradeEl.value = currentTrade === '매매상사' ? '매매상사 차량' : '개인 거래(직거래) 차량';
-        }
-
-        const formCarEl = document.getElementById('formCar');
-        if (formCarEl) {
-          formCarEl.value = formTradeEl
-            ? '[' + originName + ' / ' + gradeObj.name + '] '
-            : '[' + originName + ' / ' + gradeObj.name + ' / ' + currentTrade + '] ';
-        }
-
-        const formLocationEl = document.getElementById('formLocation');
-        if (formLocationEl) {
-          formLocationEl.value = typedRegion || matchedCityName || tierObj.shortLabel;
-        }
-
-        const consultSection = document.getElementById('consult-form-section');
-        if (consultSection) {
-          consultSection.scrollIntoView({ behavior: 'smooth' });
-        }
-        if (formCarEl) {
-          setTimeout(function () {
-            formCarEl.focus();
-          }, 350);
-        }
-      } catch (err) {
-        console.error('상담 조건 반영 오류:', err);
-      }
-    }
-
     /* ==========================================================================
        3. 모바일 요금표 탭, 리뷰 펼치기/접기, FAQ, 모달(지연 로드)
        ========================================================================== */
@@ -3814,74 +3963,173 @@
       }
     });
 
-    /* ==========================================================================
-       4. 상담 신청 폼 제출 및 클립보드 자동 복사
-       ========================================================================== */
-    function submitConsultForm(e) {
-      e.preventDefault();
-      try {
-        const formNameEl = document.getElementById('formName');
-        const formPhoneEl = document.getElementById('formPhone');
-        const formTradeEl = document.getElementById('formTrade');
-        const formCarEl = document.getElementById('formCar');
-        const formLocationEl = document.getElementById('formLocation');
-        const formDateEl = document.getElementById('formDate');
-        const formCarUrlEl = document.getElementById('formCarUrl');
-        const totalFeeEl = document.getElementById('totalFeeDisplay');
+    /* 4. 양식을 분리해 선택한 상담의 입력만 카카오톡에 전달합니다. */
+    const consultSection = document.getElementById('consult-form-section');
+    const inspectionForm = document.getElementById('consultForm');
+    const selectionForm = document.getElementById('selectionForm');
+    const inspectionStage = document.getElementById('inspectionStage');
+    const inspectChoice = document.getElementById('pickInspection');
+    const selectChoice = document.getElementById('pickSelection');
+    const summary = document.getElementById('consultSummaryBox');
+    const summaryText = document.getElementById('consultSummaryPre');
+    const copyStatus = document.getElementById('copyStatusTitle');
+    const quoteBox = document.getElementById('consultEstimate');
+    const quoteText = document.getElementById('appliedEstimate');
+    let copyRevision = 0;
 
-        const name = formNameEl ? formNameEl.value.trim() : '';
-        const phone = formPhoneEl ? formPhoneEl.value.trim() : '';
-        const trade = formTradeEl ? formTradeEl.value : currentTrade;
-        const car = formCarEl ? formCarEl.value.trim() : '';
-        const loc = formLocationEl ? formLocationEl.value.trim() : '';
-        const date = formDateEl ? formDateEl.value.trim() : '';
-        const carUrl = formCarUrlEl ? formCarUrlEl.value.trim() : '';
-        const totalEst = totalFeeEl ? totalFeeEl.textContent : '';
+    function clearConsultSummary() {
+      copyRevision++;
+      summary.hidden = true;
+      summaryText.textContent = '';
+      copyStatus.textContent = '';
+      document.getElementById('consultHelp').hidden = false;
+      consultSection.querySelector('.consult-direct').hidden = false;
+    }
 
-        // 존재하는 입력값만 정리해 문의 양식 생성
-        const lines = ['[차바요 중고차 출장 정밀검수 상담 신청]'];
-        if (name) lines.push('• 성함: ' + name);
-        if (phone) lines.push('• 연락처: ' + phone);
-        if (trade) lines.push('• 거래 유형: ' + trade);
-        if (car) lines.push('• 차종·연식: ' + car);
-        if (loc) lines.push('• 차량 위치: ' + loc);
-        if (date) lines.push('• 희망 방문 일시: ' + date);
-        if (carUrl) lines.push('• 차량 URL: ' + carUrl);
-        if (totalEst) lines.push('• 계산기 예상 비용: ' + totalEst);
+    function discardEstimate() {
+      quoteBox.hidden = true;
+      quoteText.textContent = '';
+      clearConsultSummary();
+    }
 
-        const text = lines.join('\n');
+    function syncInspectionStage() {
+      const after = inspectionStage.value === 'after';
+      document.getElementById('listingField').hidden = after;
+      document.getElementById('formCarUrl').disabled = after;
+      document.getElementById('symptomField').hidden = !after;
+      document.getElementById('formSymptoms').disabled = !after;
+      discardEstimate();
+    }
 
-        const summaryPreEl = document.getElementById('consultSummaryPre');
-        const summaryBoxEl = document.getElementById('consultSummaryBox');
-        if (summaryPreEl) summaryPreEl.textContent = text;
-        if (summaryBoxEl) summaryBoxEl.classList.add('show');
+    function showConsultation() {
+      inspectionForm.hidden = !inspectChoice.checked;
+      selectionForm.hidden = !selectChoice.checked;
+      consultSection.querySelector('.consult-followup').hidden = inspectionForm.hidden && selectionForm.hidden;
+      clearConsultSummary();
+    }
 
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
+    function chooseInspection(stage) {
+      inspectChoice.checked = true;
+      inspectionStage.value = stage;
+      syncInspectionStage();
+      showConsultation();
+    }
+
+    [inspectChoice, selectChoice].forEach(function (choice) {
+      choice.addEventListener('change', showConsultation);
+    });
+    inspectionStage.addEventListener('change', syncInspectionStage);
+    document.querySelectorAll('a[data-inspection-stage]').forEach(function (link) {
+      link.addEventListener('click', function () { chooseInspection(link.dataset.inspectionStage); });
+    });
+    document.querySelectorAll('.site-header a[href="#consult-form-section"]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        closeDrawer();
+        inspectChoice.checked = selectChoice.checked = false;
+        showConsultation();
+      });
+    });
+    document.getElementById('removeEstimate').addEventListener('click', discardEstimate);
+    document.getElementById('formLocation').addEventListener('input', function () {
+      if (quoteBox.hidden) return;
+      const value = this.value.trim();
+      const found = findRegion(value.replace(/\s+/g, ''));
+      if (!value.startsWith(quoteBox.dataset.region) || (found && found.tier !== quoteBox.dataset.tier)) {
+        discardEstimate();
+      }
+    });
+
+    /* 계산기 버튼으로 넘겨받은 조건만 견적에 넣습니다. 기본 표시 금액은 일반 문의에 넣지 않습니다. */
+    function applyEstimateToForm() {
+      const grade = vehiclePrices[currentOrigin].find(function (item) {
+        return item.id === document.getElementById('gradeSelect').value;
+      });
+      const origin = currentOrigin === 'domestic' ? '국산차' : '수입차';
+      const tier = travelTiers[currentTierKey];
+      const region = document.getElementById('regionSearch').value.trim() || matchedCityName;
+      const total = tier.fee === null
+        ? formatKRW(grade.price) + ' + 출장비 별도 상담'
+        : formatKRW(grade.price + tier.fee);
+      chooseInspection('before');
+      document.getElementById('formLocation').value = region;
+      quoteBox.dataset.region = region;
+      quoteBox.dataset.tier = currentTierKey;
+      quoteText.textContent = '계산 기준: ' + origin + ' ' + grade.name + ' · ' + (region || tier.shortLabel)
+        + '\n거래 유형: ' + currentTrade + '\n예상 검수 비용: ' + total;
+      quoteBox.hidden = false;
+      consultSection.scrollIntoView({ block: 'start' });
+    }
+
+    async function tryCopy(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
         try {
-          document.execCommand('copy');
-          const statusEl = document.getElementById('copyStatusTitle');
-          if (statusEl) {
-            statusEl.textContent =
-              '상담 내용이 자동복사되었습니다. 아래 카카오톡 버튼을 눌러 붙여넣고 전송해 주세요.';
-          }
-        } catch (err) {
-          const statusEl = document.getElementById('copyStatusTitle');
-          if (statusEl) {
-            statusEl.textContent =
-              '아래 내용을 복사한 뒤 카카오톡 오픈채팅으로 보내주세요.';
-          }
-        } finally {
-          document.body.removeChild(ta);
-        }
-      } catch (err) {
-        console.error('상담 신청 처리 오류:', err);
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) { /* 일부 인앱 브라우저는 아래 방식만 지원합니다. */ }
+      }
+      const previous = document.activeElement;
+      const area = document.createElement('textarea');
+      area.readOnly = true;
+      area.value = text;
+      area.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px;';
+      document.body.appendChild(area);
+      try {
+        area.focus({ preventScroll: true });
+        area.select();
+        area.setSelectionRange(0, text.length);
+        return document.execCommand('copy');
+      } catch (_) {
+        return false;
+      } finally {
+        area.remove();
+        if (previous) previous.focus({ preventScroll: true });
       }
     }
+
+    async function submitConsultForm(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (form.hidden) return;
+      const inspection = form === inspectionForm;
+      const type = inspection ? inspectionStage.selectedOptions[0].textContent : '차량 선택';
+      const lines = ['[차바요 ' + type + ' 상담]'];
+      for (const [label, value] of new FormData(form)) {
+        if (value.trim()) lines.push(label + ': ' + value.trim());
+      }
+      if (inspection && !quoteBox.hidden && inspectionStage.value === 'before') {
+        lines.push(quoteText.textContent);
+      }
+      const message = lines.join('\n');
+      const request = ++copyRevision;
+      const success = await tryCopy(message);
+      if (request !== copyRevision) return;
+      summaryText.textContent = message;
+      document.getElementById('consultHelp').hidden = true;
+      consultSection.querySelector('.consult-direct').hidden = true;
+      summary.hidden = false;
+      copyStatus.textContent = success
+        ? '복사했습니다. 카카오톡에서 붙여넣고 전송해 주세요.'
+        : '자동 복사가 되지 않았습니다. 아래 내용을 직접 복사해 카카오톡으로 보내 주세요.';
+      summaryText.focus({ preventScroll: true });
+      summary.scrollIntoView({ block: 'nearest' });
+    }
+
+    [inspectionForm, selectionForm].forEach(function (form) {
+      form.addEventListener('input', clearConsultSummary);
+      form.addEventListener('submit', submitConsultForm);
+    });
+    const copyPhone = document.getElementById('copyConsultPhone');
+    let phoneTimer;
+    copyPhone.addEventListener('click', async function () {
+      const phone = consultSection.querySelector('a[href^="tel:"]').getAttribute('href').slice(4);
+      const ok = await tryCopy(phone);
+      if (ok && !summary.hidden) clearConsultSummary();
+      copyPhone.textContent = ok ? '복사 완료' : '번호를 길게 눌러 복사해 주세요';
+      clearTimeout(phoneTimer);
+      phoneTimer = setTimeout(function () { copyPhone.textContent = '번호 복사'; }, 3000);
+    });
+    syncInspectionStage();
+    showConsultation();
 
     /* 초기 렌더링 */
     renderGrades();
